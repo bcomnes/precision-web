@@ -13,9 +13,9 @@ nextLabel: Set up a torrent server
 Precision is a remote client, so the torrent server runs continuously on a separate computer.
 Use hardware with enough memory and storage for your transfer queue, reliable networking, and a Linux distribution supported by your chosen torrent daemon.
 
-- **Raspberry Pi:** A Pi 4 or Pi 5 can run a lightweight headless Linux server for modest queues and home use.
+- **Raspberry Pi:** A [Raspberry Pi 4](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) or [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/) can run a lightweight headless Linux server for modest queues and home use.
   Choose an arm64 image supported by your Pi model, and prefer wired Ethernet and an external SSD for active torrent data.
-- **Mini PC:** Small x86-64 systems from vendors such as Beelink are a good fit for larger queues, more storage, or other always-on home services.
+- **Mini PC:** Small x86-64 systems such as [Beelink mini PCs](https://www.bee-link.com/collections/all/mini-pc) are a good fit for larger queues, more storage, or other always-on home services.
   Check that the Linux distribution supports the system’s network and storage hardware before installing it.
 - **Existing server or NAS:** If it already runs a supported daemon and stays online, you can connect to it without adding another machine.
 
