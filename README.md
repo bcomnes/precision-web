@@ -1,7 +1,7 @@
 # Precision website
 
 The source for the Precision marketing, setup guide, support, release notes, privacy, license, and about pages.
-The site is built with [DOMStack](https://domstack.net) and [mine.css](https://mine-css.neocities.org), with Light and Dark styles following the system appearance.
+The site is built with [domstack](https://domstack.net) and [mine.css](https://mine-css.neocities.org), with Light and Dark styles following the system appearance.
 
 ## Develop
 

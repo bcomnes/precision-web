@@ -187,7 +187,7 @@ test('builds all expected pages with mine.css theme, system color-scheme, and ad
     assert.doesNotMatch(js, /localStorage|precision-theme|data-theme-choice|data-theme-cycle/, `Client script ${src} should not manage theme toggles`)
   }
 
-  // Verify DOMStack global/layout/page CSS and client bundle scoping.
+  // Verify domstack global/layout/page CSS and client bundle scoping.
   const getStyles = (doc: string): string[] => [...doc.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map(match => match[1]!)
   const getScripts = (doc: string): string[] => [...doc.matchAll(/<script[^>]*type="module"[^>]*src="([^"]+)"/g)].map(match => match[1]!)
 
