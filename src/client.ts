@@ -133,9 +133,10 @@ function initScrollReveal (): void {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue
       const element = entry.target as HTMLElement
-      element.classList.add('is-visible')
-      element.addEventListener('transitionend', () => element.classList.add('is-settled'), { once: true })
-      window.setTimeout(() => element.classList.add('is-settled'), 500)
+      const settleAfterTransition = (): void => element.classList.add('is-settled')
+      element.addEventListener('transitionend', settleAfterTransition, { once: true })
+      window.setTimeout(settleAfterTransition, 500)
+      window.requestAnimationFrame(() => element.classList.add('is-visible'))
       observer.unobserve(element)
     }
   }, { threshold: 0.01, rootMargin: '0px 0px 40px 0px' })

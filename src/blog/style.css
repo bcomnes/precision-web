@@ -33,11 +33,20 @@
 }
 
 .blog-feed-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding: 6px 11px;
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   background: var(--surface-inset);
   font-weight: 600;
+}
+
+.blog-feed-links img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
 }
 
 .blog-archives {
