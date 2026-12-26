@@ -2,6 +2,7 @@ import { html, render } from 'fragtml'
 import type { DataDeps, PageFunction } from '@domstack/static/types.js'
 import type { GlobalVars } from '../globals/global.vars.ts'
 import type { BlogPageData } from '../global.data.ts'
+import { feedLinks } from '../components/feed-links.ts'
 
 const blogIndex: PageFunction<GlobalVars, string, BlogPageData> = ({ data }) => {
   if (data.blogPosts.length === 0) return '<p>No posts yet.</p>'
@@ -10,6 +11,7 @@ const blogIndex: PageFunction<GlobalVars, string, BlogPageData> = ({ data }) => 
     <div class="blog-index">
       <h1>Blog</h1>
       <p>Notes and updates about Precision and its development.</p>
+      ${feedLinks()}
       <nav class="blog-archives" aria-label="Blog archives">
         <h2>Archives</h2>
         <ul>

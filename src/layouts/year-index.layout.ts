@@ -3,6 +3,7 @@ import type { LayoutFunction } from '@domstack/static/types.js'
 import type { HtmlResult } from 'fragtml/types.js'
 import type { RootLayoutVars } from './root.layout.ts'
 import type { BlogPost } from '../global.data.ts'
+import { feedLinks } from '../components/feed-links.ts'
 
 export const parentLayout = 'root'
 
@@ -12,6 +13,7 @@ const yearIndexLayout: LayoutFunction<YearIndexVars, string | HtmlResult, string
   <div class="blog-index blog-year-index">
     <p class="blog-index-eyebrow"><a href="/blog/">Blog archives</a></p>
     <h1>${vars.title}</h1>
+    ${feedLinks()}
     <ol class="blog-post-list">
       ${vars.posts.map(post => html`
         <li>
