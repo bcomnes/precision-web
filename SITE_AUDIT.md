@@ -16,7 +16,7 @@ Each source path below was reviewed for actionable issues.
 - [x] `src/blog/style.css` — Reviewed; no actionable issue found.
 - [x] `src/client.ts` — Server and inspector tab changes transition smoothly, including an opacity and position Web Animations fallback when View Transitions are unavailable.
 - [x] `src/components/feed-links.ts` — Reviewed; no actionable issue found.
-- [x] `src/components/footer.ts` — Footer description now says “native RPC client app” and names macOS, iPhone, and iPad.
+- [x] `src/components/footer.ts` — Footer description now says “native torrent remote app” and names macOS, iPhone, and iPad.
 - [x] `src/components/header.ts` — Header desktop and mobile CTA now point to the internal App Store placeholder route.
 - [x] `src/components/icons.ts` — Reviewed; no actionable issue found.
 - [x] `src/feeds.template.ts` — Reviewed; no actionable issue found.
@@ -91,7 +91,7 @@ Each source path below was reviewed for actionable issues.
 - [x] `src/img/macos-rtorrent-light.webp` — Source image: 1800×1150 pixels; no actionable issue found.
 - [x] `src/img/macos-transfers-dark.webp` — Source image: 1800×1150 pixels; no actionable issue found.
 - [x] `src/img/macos-transfers-light.webp` — Source image: 1800×1150 pixels; no actionable issue found.
-- [x] `src/img/precision-social-card.webp` — Source image: 1734×907 pixels; no actionable issue found.
+- [x] `src/img/precision-social-card.webp` — Rebuilt as a branded 1734×907 card with the Precision logo and exact “A native torrent remote app” tagline; `precision-social-card.svg` is the editable source.
 - [x] `src/layouts/doc.layout.css` — Reviewed; no actionable issue found.
 - [x] `src/layouts/doc.layout.ts` — Reviewed; no actionable issue found.
 - [x] `src/layouts/guide.layout.css` — Reviewed; no actionable issue found.

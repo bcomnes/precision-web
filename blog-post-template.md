@@ -17,7 +17,7 @@ tags:
   - development
 ogType: article
 ogImage: "/img/precision-social-card.webp"
-ogImageAlt: "Precision logo beside the Precision name and “A native RPC client app” tagline on a dark background"
+ogImageAlt: "Precision logo beside the Precision name and “A native torrent remote app” tagline on a dark background"
 ogImageWidth: 1734
 ogImageHeight: 907
 ---

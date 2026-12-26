@@ -197,7 +197,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
       <p class="hero-eyebrow">${vars.platforms}</p>
       <h1 class="hero-title">Precision</h1>
       <p class="hero-subtitle">
-        A native RPC client app for Transmission, qBittorrent, and rTorrent across Mac, iPhone, and iPad.
+        A native torrent remote app for Transmission, qBittorrent, and rTorrent across Mac, iPhone, and iPad.
       </p>
       <div class="hero-actions">
         ${appStoreBadge(vars.appStoreUrl)}

@@ -55,6 +55,7 @@ test('builds all expected pages with mine.css theme, system color-scheme, and ad
     assert.doesNotMatch(html, /id="screenshot-lightbox"/, `${rel} should not contain the legacy dialog lightbox`)
     assert.doesNotMatch(html, /data-theme-cycle|data-theme-choice|localStorage\.getItem\('precision-theme'\)/, `${rel} should not include manual theme toggle`)
     assert.doesNotMatch(html, /Precision Remote/i, `${rel} should refer to Precision, not Precision Remote`)
+    assert.doesNotMatch(html, /native RPC client app/i, `${rel} should use the current product description`)
     assert.doesNotMatch(html, /native\/README\.md/, `${rel} should keep user documentation on-site rather than linking to native/README.md`)
     assert.doesNotMatch(html, /\{\{|\}\}/, `${rel} contains unresolved Handlebars template expression`)
 
@@ -78,6 +79,8 @@ test('builds all expected pages with mine.css theme, system color-scheme, and ad
   assert.match(home, /<title>Precision<\/title>/, 'Homepage title should be Precision')
   assert.match(home, /<h1 class="hero-title">Precision<\/h1>/, 'Hero title should be Precision')
   assert.doesNotMatch(home, /class="hero-brand-name"/, 'Hero should not repeat the app name under the icon')
+  assert.match(home, /A native torrent remote app for Transmission, qBittorrent, and rTorrent/, 'Homepage should use the current product description')
+  assert.match(home, /A native torrent remote app” tagline/, 'Homepage Open Graph text should describe the social card accurately')
   assert.match(home, /rel="manifest" href="\/site\.webmanifest"/, 'Homepage should link the home screen manifest')
   assert.match(home, /name="apple-mobile-web-app-capable" content="yes"/, 'Homepage should enable iOS home screen mode')
   assert.match(home, /rebuilt it in SwiftUI, added iOS support, and connected it over RPC/, 'Homepage should explain Precision’s origin')
