@@ -1,0 +1,92 @@
+@layer mine, sidecar, syntax;
+
+@import 'mine.css';
+@import './precision.theme.css';
+
+/* Layout tokens
+--------------------------------------------------------------------------- */
+
+:root {
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  --header-height: 62px;
+  --container: 1120px;
+  --gutter: clamp(20px, 4vw, 36px);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base layout refinements over mine.css
+--------------------------------------------------------------------------- */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: calc(var(--header-height) + 20px);
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background);
+  color: var(--text);
+  overflow-x: clip;
+  overflow-wrap: normal;
+}
+
+img,
+picture,
+svg {
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--link-text);
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7em;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  background-color: var(--layer-background);
+  background-image: none;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: var(--shadow-xs);
+  white-space: nowrap;
+}

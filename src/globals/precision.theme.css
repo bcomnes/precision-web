@@ -1,0 +1,143 @@
+/* Precision's adaptive mine.css palette.
+ * Follows mine.css's custom theme contract: define --light-* and --dark-*
+ * pairs and map theme-agnostic extensions via prefers-color-scheme.
+ */
+:root[data-mine-theme='precision'] {
+  /* Typography */
+  --font-body:
+    -apple-system,
+    BlinkMacSystemFont,
+    'SF Pro Display',
+    'SF Pro Text',
+    'Helvetica Neue',
+    var(--system-sans);
+  --font-code:
+    ui-monospace,
+    'SF Mono',
+    SFMono-Regular,
+    var(--system-mono);
+  --font-size-body: 1rem;
+  --line-height-body: 1.55;
+
+  /* mine.css light palette */
+  --light-text: #1d1d1f;
+  --light-background: #ffffff;
+  --light-layer-background: #ffffff;
+  --light-accent-background: #f5f5f7;
+  --light-accent-midground: rgba(0, 0, 0, 0.12);
+  --light-control-border: rgba(0, 0, 0, 0.16);
+  --light-accent-foreground: #6e6e73;
+  --light-link-text: #0071e3;
+  --light-valid: #248a3d;
+  --light-invalid: #d9261c;
+  --light-mark-background: rgba(255, 204, 0, 0.35);
+  --light-code-text: #1d1d1f;
+  --light-code-background: #ececef;
+  --light-code-border: rgba(0, 0, 0, 0.08);
+
+  /* mine.css dark palette */
+  --dark-text: #f5f5f7;
+  --dark-background: #0e0f12;
+  --dark-layer-background: #1b1d24;
+  --dark-accent-background: #15161b;
+  --dark-accent-midground: rgba(255, 255, 255, 0.14);
+  --dark-control-border: rgba(255, 255, 255, 0.2);
+  --dark-accent-foreground: #8e8e98;
+  --dark-link-text: #2997ff;
+  --dark-valid: #30d158;
+  --dark-invalid: #ff453a;
+  --dark-mark-background: rgba(255, 159, 10, 0.28);
+  --dark-code-text: #f5f5f7;
+  --dark-code-background: #1f2128;
+  --dark-code-border: rgba(255, 255, 255, 0.1);
+
+  /* Extended light tokens */
+  --light-surface-card: #ffffff;
+  --light-surface-inset: #ececef;
+  --light-surface-glass: rgba(255, 255, 255, 0.78);
+  --light-surface-chip: rgba(0, 0, 0, 0.045);
+  --light-border: rgba(0, 0, 0, 0.08);
+  --light-border-strong: rgba(0, 0, 0, 0.14);
+  --light-ink-secondary: #4a4a4f;
+  --light-accent: #d9261c;
+  --light-accent-hover: #b81d14;
+  --light-accent-soft: rgba(217, 38, 28, 0.09);
+  --light-amber: #c96a00;
+  --light-gray-bar: #8e8e93;
+  --light-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --light-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --light-shadow-md: 0 12px 36px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --light-shadow-window:
+    0 32px 80px -16px rgba(15, 20, 32, 0.22),
+    0 10px 24px -8px rgba(15, 20, 32, 0.12),
+    0 0 0 1px rgba(0, 0, 0, 0.08);
+  --light-hero-glow:
+    radial-gradient(ellipse 52% 48% at 50% 24%, rgba(217, 38, 28, 0.085), transparent 68%),
+    radial-gradient(ellipse 40% 40% at 32% 38%, rgba(0, 113, 227, 0.065), transparent 72%);
+
+  /* Extended dark tokens */
+  --dark-surface-card: #181a20;
+  --dark-surface-inset: #1f2128;
+  --dark-surface-glass: rgba(14, 15, 18, 0.78);
+  --dark-surface-chip: rgba(255, 255, 255, 0.07);
+  --dark-border: rgba(255, 255, 255, 0.1);
+  --dark-border-strong: rgba(255, 255, 255, 0.18);
+  --dark-ink-secondary: #c0c0c8;
+  --dark-accent: #ff453a;
+  --dark-accent-hover: #ff6259;
+  --dark-accent-soft: rgba(255, 69, 58, 0.16);
+  --dark-amber: #ff9f0a;
+  --dark-gray-bar: #6e6e78;
+  --dark-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --dark-shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.4);
+  --dark-shadow-md: 0 16px 44px rgba(0, 0, 0, 0.52);
+  --dark-shadow-window:
+    0 36px 96px -18px rgba(0, 0, 0, 0.78),
+    0 12px 28px -8px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+  --dark-hero-glow:
+    radial-gradient(ellipse 52% 48% at 50% 22%, rgba(255, 69, 58, 0.14), transparent 68%),
+    radial-gradient(ellipse 42% 42% at 68% 36%, rgba(41, 151, 255, 0.1), transparent 72%);
+
+  /* Theme-agnostic mappings (light default) */
+  --surface-card: var(--light-surface-card);
+  --surface-inset: var(--light-surface-inset);
+  --surface-glass: var(--light-surface-glass);
+  --surface-chip: var(--light-surface-chip);
+  --border: var(--light-border);
+  --border-strong: var(--light-border-strong);
+  --ink-secondary: var(--light-ink-secondary);
+  --ink-on-accent: #ffffff;
+  --accent: var(--light-accent);
+  --accent-hover: var(--light-accent-hover);
+  --accent-soft: var(--light-accent-soft);
+  --amber: var(--light-amber);
+  --gray-bar: var(--light-gray-bar);
+  --shadow-xs: var(--light-shadow-xs);
+  --shadow-sm: var(--light-shadow-sm);
+  --shadow-md: var(--light-shadow-md);
+  --shadow-window: var(--light-shadow-window);
+  --hero-glow: var(--light-hero-glow);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-mine-theme='precision'] {
+    --surface-card: var(--dark-surface-card);
+    --surface-inset: var(--dark-surface-inset);
+    --surface-glass: var(--dark-surface-glass);
+    --surface-chip: var(--dark-surface-chip);
+    --border: var(--dark-border);
+    --border-strong: var(--dark-border-strong);
+    --ink-secondary: var(--dark-ink-secondary);
+    --accent: var(--dark-accent);
+    --accent-hover: var(--dark-accent-hover);
+    --accent-soft: var(--dark-accent-soft);
+    --amber: var(--dark-amber);
+    --gray-bar: var(--dark-gray-bar);
+    --shadow-xs: var(--dark-shadow-xs);
+    --shadow-sm: var(--dark-shadow-sm);
+    --shadow-md: var(--dark-shadow-md);
+    --shadow-window: var(--dark-shadow-window);
+    --hero-glow: var(--dark-hero-glow);
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "precision-web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "domstack --watch",
+    "build": "domstack",
+    "preview": "domstack --serve",
+    "test": "run-s test:*",
+    "test:eslint": "eslint .",
+    "test:typecheck": "tsc --noEmit",
+    "test:node": "node --test",
+    "test:build": "run-s build",
+    "test:playwright": "playwright test"
+  },
+  "dependencies": {
+    "fragtml": "^0.0.10",
+    "highlight.js": "^11.9.0",
+    "mine.css": "^11.0.6",
+    "photoswipe": "^5.4.4"
+  },
+  "devDependencies": {
+    "@domstack/static": "^12.1.0",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.0.1",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "eslint": "^10.15.0",
+    "neostandard": "^0.14.1",
+    "npm-run-all2": "^9.0.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  }
+}
