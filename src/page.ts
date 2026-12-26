@@ -291,7 +291,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
         </div>
 
         <div class="server-panels">
-          ${servers.map(server => html`
+          ${servers.map((server, idx) => html`
             <article
               class="server-panel"
               role="tabpanel"
@@ -314,7 +314,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
                     width: server.width,
                     height: server.height,
                     alt: server.alt,
-                    loading: 'lazy',
+                    loading: idx === 0 ? undefined : 'lazy',
                   })}
                 </a>
               </div>
@@ -328,7 +328,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
                     alt: server.logoAlt,
                     className: 'server-panel-logo-wrap',
                     imgClassName: 'server-panel-logo',
-                    loading: 'lazy',
+                    loading: idx === 0 ? undefined : 'lazy',
                   })}
                   <div class="server-header-text">
                     <span class="server-badge">${server.badge}</span>
@@ -453,7 +453,6 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
               width: 900,
               height: 1200,
               alt: 'Precision on iPad showing twelve transfers with live piece bars, availability shading, status totals, and floating server controls',
-              loading: 'lazy',
             })}
           </a>
         </div>
@@ -491,7 +490,6 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
               width: 1600,
               height: 800,
               alt: 'Precision compact layout on macOS showing twelve transfers in dense rows with progress bars and piece strips behind each title',
-              loading: 'lazy',
             })}
           </a>
         </div>
@@ -521,7 +519,6 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
               width: 900,
               height: 1200,
               alt: 'Precision on iPad in Compact View showing all twelve transfers with piece strips and floating controls',
-              loading: 'lazy',
             })}
           </a>
           <a
@@ -539,7 +536,6 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
               width: 414,
               height: 900,
               alt: 'Precision on iPhone in Compact View showing twelve transfers with piece bars, transfer rates, and Turtle Mode',
-              loading: 'lazy',
             })}
           </a>
         </div>
