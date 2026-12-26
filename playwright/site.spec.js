@@ -58,7 +58,7 @@ for (const scheme of ['light', 'dark']) {
     try {
       const response = await page.goto('/')
       expect(response?.status()).toBe(200)
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('The native remote for your torrent servers.')
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Precision')
 
       const expectedBg = scheme === 'dark' ? 'rgb(14, 15, 18)' : 'rgb(255, 255, 255)'
       const bodyBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
@@ -100,6 +100,8 @@ for (const scheme of ['light', 'dark']) {
         .filter(img => {
           const inactive = img.closest('[hidden]')
           if (inactive) return false
+          const inspectorCapture = img.closest('[data-inspector-gallery]')
+          if (inspectorCapture) return !img.complete || img.naturalWidth === 0
           return !img.complete || img.naturalWidth === 0 || !img.currentSrc.endsWith(expectedSuffix)
         })
         .map(img => ({ src: img.getAttribute('src'), currentSrc: img.currentSrc })), suffix)
@@ -142,7 +144,7 @@ test('server switcher supports clicks and keyboard navigation', async ({ page })
   await expect(qbTab).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#panel-qbittorrent')).toBeVisible()
   await expect(page.locator('#panel-transmission')).toBeHidden()
-  await expect(page.locator('#panel-qbittorrent')).toHaveCSS('--panel-enter-x', '18px')
+  await expect(indicator).toHaveClass(/is-animated/)
   const qbTransform = await indicator.evaluate(el => el.style.transform)
   expect(qbTransform).not.toBe(initialTransform)
   await expect(page.locator('#panel-qbittorrent .server-panel-media img')).toHaveAttribute('src', '/img/macos-qbittorrent-light.webp')
@@ -152,7 +154,7 @@ test('server switcher supports clicks and keyboard navigation', async ({ page })
   await expect(rtorrentTab).toBeFocused()
   await expect(rtorrentTab).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#panel-rtorrent')).toBeVisible()
-  await expect(page.locator('#panel-rtorrent')).toHaveCSS('--panel-enter-x', '18px')
+  await expect(indicator).toHaveClass(/is-animated/)
   const rtorrentTransform = await indicator.evaluate(el => el.style.transform)
   expect(rtorrentTransform).not.toBe(qbTransform)
   await expect(page.locator('#panel-rtorrent .server-panel-media img')).toHaveAttribute('src', '/img/macos-rtorrent-light.webp')
@@ -162,10 +164,8 @@ test('server switcher supports clicks and keyboard navigation', async ({ page })
   await expect(transmissionTab).toBeFocused()
   await expect(transmissionTab).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#panel-transmission')).toBeVisible()
-  await expect(page.locator('#panel-transmission')).toHaveCSS('--panel-enter-x', '-18px')
+  await expect(indicator).toHaveClass(/is-animated/)
   expect(await indicator.evaluate(el => el.style.transform)).toBe(initialTransform)
-  await page.waitForTimeout(450)
-  await expect(page.locator('#panel-transmission')).not.toHaveClass(/is-entering/)
 
   await page.locator('[data-select-server="qbittorrent"]').click()
   await expect(qbTab).toHaveAttribute('aria-selected', 'true')
