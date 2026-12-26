@@ -123,9 +123,10 @@ function initInspectorGallery (): void {
       tab.tabIndex = selected ? 0 : -1
     }
     for (const panel of gallery.querySelectorAll<HTMLElement>('[data-inspector-panel], [data-inspector-mobile-panel]')) {
-      panel.hidden = panel.dataset.inspectorPanel !== section && panel.dataset.inspectorMobilePanel !== section
-        || platform === 'desktop' && panel.hasAttribute('data-inspector-mobile-panel')
-        || platform === 'ios' && panel.hasAttribute('data-inspector-panel')
+      const mobilePanel = panel.hasAttribute('data-inspector-mobile-panel')
+      const sectionMatches = panel.dataset.inspectorPanel === section || panel.dataset.inspectorMobilePanel === section
+      const platformMatches = platform === 'ios' ? mobilePanel : !mobilePanel
+      panel.hidden = !sectionMatches || !platformMatches
     }
     const devicePanel = gallery.querySelector<HTMLElement>('#inspector-platform-panel')
     devicePanel?.setAttribute('aria-labelledby', platform === 'desktop' ? 'inspector-platform-desktop' : 'inspector-platform-ios')

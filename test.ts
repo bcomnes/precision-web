@@ -90,7 +90,7 @@ test('builds all expected pages with mine.css theme, system color-scheme, and ad
   assert.match(blog, /href="\/blog\/2026\/precision-blog\/"/, 'Blog index should link to its post')
   const blogPost = await build.readOutput('blog/2026/precision-blog/index.html')
   assert.match(blogPost, /This is the Precision blog/, 'Blog post should render Markdown content')
-  assert.match(blogPost, /class="doc-page"/, 'Blog post should use the existing document layout')
+  assert.match(blogPost, /class="[^"]*\bdoc-page\b[^"]*"/, 'Blog post should use the existing document layout')
 
   const manifest = JSON.parse(await build.readOutput('site.webmanifest')) as { icons: Array<{ src: string }> }
   assert.equal(manifest.icons.length, 2, 'Manifest should include standard and maskable home screen icons')
@@ -104,15 +104,24 @@ test('builds all expected pages with mine.css theme, system color-scheme, and ad
   assert.match(await build.readOutput('feed.atom'), /<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom">/, 'Atom feed should use the Atom namespace')
   assert.equal(await fileExists(resolve(build.dest, 'feed.rss')), false, 'Should not generate a separate RSS feed')
 
-  // Every <img> rendered on the homepage must be a -light.webp inside a <picture> paired with a -dark.webp <source>.
+  // Adaptive illustrations use paired light/dark WebP images; inspector captures are standalone PNG screenshots.
   const imgTags = [...home.matchAll(/<img\b[^>]*>/g)].map(match => match[0])
-  assert.ok(imgTags.length >= 18, `Expected all homepage images, got ${imgTags.length}`)
-  for (const tag of imgTags) {
+  const inspectorTags = imgTags.filter(tag => tag.includes('src="/img/inspector/'))
+  const adaptiveTags = imgTags.filter(tag => !tag.includes('src="/img/inspector/'))
+  assert.ok(adaptiveTags.length >= 18, `Expected all adaptive homepage images, got ${adaptiveTags.length}`)
+  assert.equal(inspectorTags.length, 12, 'Inspector gallery should include six desktop and six iPhone screenshots')
+  for (const tag of inspectorTags) {
+    const asset = tag.match(/src="([^"]+)"/)
+    assert.ok(asset, `Inspector image must have a source: ${tag}`)
+    assert.ok(await resolveBuiltAsset(build.dest, asset[1]!), `Missing inspector screenshot: ${asset[1]}`)
+    assert.match(tag, /alt="Precision (desktop|iPhone) .+ inspector with synthetic Transmission demo data"/, `Inspector image needs descriptive synthetic-data alt text: ${tag}`)
+  }
+  for (const tag of adaptiveTags) {
     assert.match(tag, /\bsrc="\/img\/[^"]+-light\.webp"/, `Homepage image must be a -light.webp: ${tag}`)
   }
 
   const pictureBlocks = [...home.matchAll(/<picture\b[^>]*>([\s\S]*?)<\/picture>/g)].map(match => match[1]!)
-  assert.equal(pictureBlocks.length, imgTags.length, 'Every homepage <img> must live inside a <picture> element')
+  assert.equal(pictureBlocks.length, adaptiveTags.length, 'Every adaptive homepage image must live inside a <picture> element')
   for (const block of pictureBlocks) {
     const darkMatch = block.match(/<source[^>]*srcset="(\/img\/[^"]+-dark\.webp)"[^>]*media="\(prefers-color-scheme: dark\)"/)
     assert.ok(darkMatch, `Homepage <picture> missing dark WebP <source>: ${block}`)
