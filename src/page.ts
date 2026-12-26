@@ -29,8 +29,8 @@ const servers: ServerSpec[] = [
   {
     id: 'transmission',
     name: 'Transmission',
-    badge: 'RPC over HTTP / HTTPS',
-    callout: 'Port test & Turtle Mode',
+    badge: 'Transmission 4.1+ JSON-RPC',
+    callout: 'Version 4.1+',
     logoLight: '/img/client-transmission-light.webp',
     logoDark: '/img/client-transmission-dark.webp',
     logoAlt: 'Transmission icon',
@@ -54,7 +54,7 @@ const servers: ServerSpec[] = [
     id: 'qbittorrent',
     name: 'qBittorrent',
     badge: 'qBittorrent 5.2+ Web UI',
-    callout: '5.2+ · Force Start & tags',
+    callout: 'Version 5.2+',
     logoLight: '/img/client-qbittorrent-light.webp',
     logoDark: '/img/client-qbittorrent-dark.webp',
     logoAlt: 'qBittorrent icon',
@@ -78,7 +78,7 @@ const servers: ServerSpec[] = [
     id: 'rtorrent',
     name: 'rTorrent',
     badge: 'rTorrent 0.16.0+ JSON-RPC',
-    callout: '0.16+ · SCGI gateway',
+    callout: 'Version 0.16.0+',
     logoLight: '/img/client-rtorrent-light.webp',
     logoDark: '/img/client-rtorrent-dark.webp',
     logoAlt: 'rTorrent terminal icon',
@@ -606,7 +606,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
       ${brandIcon('cta-app-icon', 160)}
       <h2 class="cta-title">Ready when your server is.</h2>
       <p class="cta-subtitle">
-        Requires a running Transmission, qBittorrent 5.2+, or rTorrent 0.16.0+ server and macOS 14+ or iOS/iPadOS 17+.
+        Requires a running Transmission 4.1+, qBittorrent 5.2+, or rTorrent 0.16.0+ server and macOS 14+ or iOS/iPadOS 17+.
       </p>
       <div class="hero-actions">
         ${appStoreBadge(vars.appStoreUrl)}

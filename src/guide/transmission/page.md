@@ -10,6 +10,7 @@ nextLabel: Remote access with Tailscale
 
 ## Before you start
 
+Precision requires **Transmission 4.1 or newer** (JSON-RPC 2.0).
 Transmission exposes its RPC server on port `9091` by default, at the path `/transmission/rpc`.
 Your final Precision endpoint looks like:
 

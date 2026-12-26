@@ -21,7 +21,7 @@ Use HTTPS whenever credentials cross an untrusted network; normal platform certi
 
 | Server | Example endpoint | Notes |
 | --- | --- | --- |
-| [Transmission](/guide/transmission/) | `http://server-address:9091/transmission/rpc` | Full RPC URL with remote RPC access enabled. |
+| [Transmission](/guide/transmission/) | `http://server-address:9091/transmission/rpc` | Transmission 4.1 or newer. Full RPC URL with remote RPC access enabled. |
 | [qBittorrent](/guide/qbittorrent/) | `http://server-address:8080` | qBittorrent 5.2 or newer. Include any reverse-proxy prefix, omit `/api/v2`. |
 | [rTorrent](/guide/rtorrent/) | `http://server-address:8080/RPC2` | rTorrent 0.16.0 or newer with `network.rpc.use_jsonrpc.set = 1` behind an HTTP-to-SCGI gateway. |
 
