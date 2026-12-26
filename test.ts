@@ -71,6 +71,7 @@ test('builds all expected pages with mine.css theme, system color-scheme, and ad
 
   const home = await build.readOutput('index.html')
   assert.match(home, /<title>Precision<\/title>/, 'Homepage title should be Precision')
+  assert.match(home, /<p class="hero-brand-name">Precision<\/p>/, 'Hero app icon should be labeled Precision')
   assert.match(home, /rebuilt it in SwiftUI, added iOS support, and connected it over RPC/, 'Homepage should explain Precision’s origin')
   assert.match(home, /Bulk Torrent Add/, 'Homepage should highlight bulk torrent adding')
   assert.match(home, /remembered top-level folders/, 'Homepage should highlight remembered download folders')

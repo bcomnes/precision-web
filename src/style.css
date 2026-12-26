@@ -307,6 +307,15 @@
   margin-bottom: 26px;
 }
 
+.hero-brand-name {
+  margin: 12px 0 0;
+  color: var(--text);
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
 .hero-app-icon {
   width: clamp(200px, 24vw, 280px);
   height: clamp(200px, 24vw, 280px);

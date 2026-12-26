@@ -184,6 +184,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
     <div class="hero-inner">
       <div class="hero-icon-wrap">
         ${brandIcon('hero-app-icon', 280, 'Precision app icon')}
+        <p class="hero-brand-name">Precision</p>
       </div>
       <p class="hero-eyebrow">${vars.requirements}</p>
       <h1 class="hero-title">The native remote for your torrent servers.</h1>
