@@ -10,11 +10,41 @@ function initServerTabs (): void {
   const panels = Array.from(container.querySelectorAll<HTMLElement>('[role="tabpanel"]'))
   if (!tablist || tabs.length === 0 || panels.length === 0) return
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const indicator = document.createElement('span')
+  indicator.className = 'server-tab-indicator'
+  indicator.setAttribute('aria-hidden', 'true')
+  tablist.prepend(indicator)
+  tablist.classList.add('has-indicator')
   container.classList.add('is-enhanced')
 
-  const activate = (targetTab: HTMLButtonElement, moveFocus = false): void => {
+  const cleanupTimers = new WeakMap<HTMLElement, number>()
+  let currentIndex = -1
+
+  const positionIndicator = (targetTab: HTMLButtonElement, animate: boolean): void => {
+    indicator.classList.toggle('is-animated', animate && !reducedMotion.matches)
+    indicator.style.width = `${targetTab.offsetWidth}px`
+    indicator.style.transform = `translate3d(${targetTab.offsetLeft}px, 0, 0)`
+  }
+
+  const clearPanelAnimation = (panel: HTMLElement): void => {
+    const existingTimer = cleanupTimers.get(panel)
+    if (existingTimer !== undefined) {
+      window.clearTimeout(existingTimer)
+      cleanupTimers.delete(panel)
+    }
+    panel.classList.remove('is-entering')
+  }
+
+  const activate = (targetTab: HTMLButtonElement, moveFocus = false, animate = true): void => {
     const targetId = targetTab.getAttribute('aria-controls')
     if (!targetId) return
+
+    const nextIndex = tabs.indexOf(targetTab)
+    const prevIndex = currentIndex
+    const shouldAnimate = animate && prevIndex !== -1 && nextIndex !== prevIndex && !reducedMotion.matches
+    const direction = nextIndex > prevIndex ? 1 : -1
+    currentIndex = nextIndex
 
     for (const tab of tabs) {
       const active = tab === targetTab
@@ -22,8 +52,25 @@ function initServerTabs (): void {
       tab.tabIndex = active ? 0 : -1
     }
 
+    positionIndicator(targetTab, shouldAnimate)
+
     for (const panel of panels) {
-      panel.hidden = panel.id !== targetId
+      const isActive = panel.id === targetId
+      panel.hidden = !isActive
+      clearPanelAnimation(panel)
+
+      if (isActive && shouldAnimate) {
+        panel.style.setProperty('--panel-enter-x', `${direction * 18}px`)
+        // Force a reflow so repeated rapid switches restart the animation cleanly.
+        panel.getBoundingClientRect()
+        panel.classList.add('is-entering')
+
+        const finish = (): void => {
+          clearPanelAnimation(panel)
+        }
+        panel.addEventListener('animationend', finish, { once: true })
+        cleanupTimers.set(panel, window.setTimeout(finish, 400))
+      }
     }
 
     if (moveFocus) {
@@ -53,7 +100,6 @@ function initServerTabs (): void {
     })
   }
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   const serverSection = document.getElementById('servers')
   for (const callout of document.querySelectorAll<HTMLAnchorElement>('[data-select-server]')) {
     callout.addEventListener('click', event => {
@@ -70,7 +116,18 @@ function initServerTabs (): void {
   }
 
   const initial = tabs.find(tab => tab.getAttribute('aria-selected') === 'true') ?? tabs[0]
-  activate(initial)
+  activate(initial, false, false)
+
+  const resyncIndicator = (): void => {
+    const activeTab = tabs[currentIndex]
+    if (activeTab) positionIndicator(activeTab, false)
+  }
+
+  if ('ResizeObserver' in window) {
+    const resizeObserver = new ResizeObserver(resyncIndicator)
+    resizeObserver.observe(tablist)
+  }
+  document.fonts?.ready.then(resyncIndicator)
 }
 
 initServerTabs()

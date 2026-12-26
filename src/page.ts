@@ -291,7 +291,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
         </div>
 
         <div class="server-panels">
-          ${servers.map((server, idx) => html`
+          ${servers.map(server => html`
             <article
               class="server-panel"
               role="tabpanel"
@@ -314,7 +314,6 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
                     width: server.width,
                     height: server.height,
                     alt: server.alt,
-                    loading: idx === 0 ? undefined : 'lazy',
                   })}
                 </a>
               </div>
@@ -328,7 +327,6 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
                     alt: server.logoAlt,
                     className: 'server-panel-logo-wrap',
                     imgClassName: 'server-panel-logo',
-                    loading: idx === 0 ? undefined : 'lazy',
                   })}
                   <div class="server-header-text">
                     <span class="server-badge">${server.badge}</span>
