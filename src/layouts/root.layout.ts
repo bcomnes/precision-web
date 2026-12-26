@@ -7,6 +7,13 @@ import { siteFooter } from '../components/footer.ts'
 
 export type RootLayoutVars = GlobalVars & {
   title?: string
+  ogType?: 'website' | 'article'
+  ogImageAlt?: string
+  ogImageWidth?: number
+  ogImageHeight?: number
+  publishDate?: string
+  updatedDate?: string
+  tags?: string[]
   noindex?: boolean
 }
 
@@ -29,7 +36,17 @@ export default function rootLayout ({
     title,
     description,
     siteName,
+    siteUrl,
     ogImage,
+    ogImageAlt = `${siteName} app screenshot`,
+    ogImageWidth = 1800,
+    ogImageHeight = 1150,
+    ogType = 'website',
+    author,
+    authorUrl,
+    publishDate,
+    updatedDate,
+    tags = [],
     githubUrl,
     maker,
     makerUrl,
@@ -49,7 +66,10 @@ export default function rootLayout ({
   const currentPath = normalizeRoutePath(page?.path)
   const fullTitle = title && title !== siteName ? `${title} — ${siteName}` : siteName
   const isHome = currentPath === '/'
-  const resolvedOgImage = prefixAsset(ogImage, basePath)
+  const canonicalUrl = new URL(currentPath, siteUrl).href
+  const resolvedOgImage = new URL(prefixAsset(ogImage, basePath), siteUrl).href
+  const publishedAt = publishDate ? new Date(publishDate).toISOString() : undefined
+  const modifiedAt = updatedDate ? new Date(updatedDate).toISOString() : publishedAt
 
   return render(html`
     <!doctype html>
@@ -64,8 +84,10 @@ export default function rootLayout ({
         <meta name="apple-mobile-web-app-title" content="${siteName}" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="description" content="${description}" />
+        <meta name="author" content="${author}" />
         ${noindex ? html`<meta name="robots" content="noindex" />` : null}
         <title>${fullTitle}</title>
+        <link rel="canonical" href="${canonicalUrl}" />
 
         <link rel="icon" type="image/png" sizes="32x32" href="${prefixAsset('/img/favicon-32.png', basePath)}" />
         <link rel="icon" type="image/png" sizes="64x64" href="${prefixAsset('/img/favicon-64.png', basePath)}" />
@@ -74,15 +96,28 @@ export default function rootLayout ({
         <link rel="alternate" type="application/feed+json" title="${siteName} JSON Feed" href="${prefixAsset('/feed.json', basePath)}" />
         <link rel="alternate" type="application/atom+xml" title="${siteName} RSS Feed" href="${prefixAsset('/feed.atom', basePath)}" />
 
-        <meta property="og:type" content="website" />
+        <meta property="og:type" content="${ogType}" />
         <meta property="og:site_name" content="${siteName}" />
+        <meta property="og:url" content="${canonicalUrl}" />
         <meta property="og:title" content="${fullTitle}" />
         <meta property="og:description" content="${description}" />
         <meta property="og:image" content="${resolvedOgImage}" />
+        <meta property="og:image:alt" content="${ogImageAlt}" />
+        <meta property="og:image:width" content="${ogImageWidth}" />
+        <meta property="og:image:height" content="${ogImageHeight}" />
+        ${ogType === 'article'
+          ? html`
+            ${publishedAt ? html`<meta property="article:published_time" content="${publishedAt}" />` : null}
+            ${modifiedAt ? html`<meta property="article:modified_time" content="${modifiedAt}" />` : null}
+            <meta property="article:author" content="${authorUrl}" />
+            ${tags.map(tag => html`<meta property="article:tag" content="${tag}" />`)}
+          `
+          : null}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="${fullTitle}" />
         <meta name="twitter:description" content="${description}" />
         <meta name="twitter:image" content="${resolvedOgImage}" />
+        <meta name="twitter:image:alt" content="${ogImageAlt}" />
 
         ${styles
           ? styles.map(style => html`<link rel="stylesheet" href="${prefixAsset(style, basePath)}" />`)

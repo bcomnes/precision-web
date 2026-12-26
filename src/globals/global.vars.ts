@@ -23,6 +23,9 @@ export interface GlobalVars {
   siteUrl: string
   description: string
   ogImage: string
+  ogImageAlt: string
+  ogImageWidth: number
+  ogImageHeight: number
   appStoreUrl: string
   githubUrl: string
   issuesUrl: string
@@ -55,6 +58,9 @@ const globalVars: GlobalVars = {
   siteUrl: 'https://precisionbt.org',
   description: 'A native SwiftUI remote client for Transmission, qBittorrent, and rTorrent on macOS, iPhone, and iPad.',
   ogImage: '/img/macos-transfers-dark.webp',
+  ogImageAlt: 'Precision on macOS connected to a torrent server',
+  ogImageWidth: 1800,
+  ogImageHeight: 1150,
   // TODO: Set live App Store URL once published.
   appStoreUrl: '',
   githubUrl,

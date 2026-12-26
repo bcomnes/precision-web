@@ -30,8 +30,12 @@ const feedsTemplate: TemplateAsyncIterator<GlobalVars, FeedData> = async functio
       url: post.url,
       title: post.title,
       date_published: post.publishDate,
+      date_modified: post.updatedDate ?? post.publishDate,
       summary: post.description,
       content_html: post.contentHtml,
+      authors: [{ name: post.author, url: post.authorUrl }],
+      ...(post.tags.length > 0 ? { tags: post.tags } : {}),
+      ...(post.ogImage ? { image: new URL(post.ogImage, vars.siteUrl).href } : {}),
     })),
   }
 
@@ -39,7 +43,7 @@ const feedsTemplate: TemplateAsyncIterator<GlobalVars, FeedData> = async functio
 
   const atom = `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom"><title>${xml(vars.siteName)}</title><subtitle>${xml(vars.description)}</subtitle><link href="${xml(new URL('/feed.atom', vars.siteUrl).href)}" rel="self" type="application/atom+xml"/><link href="${xml(vars.siteUrl)}"/><id>${xml(vars.siteUrl)}</id><updated>${items[0]?.publishDate ?? new Date().toISOString()}</updated><author><name>${xml(vars.author)}</name><uri>${xml(vars.authorUrl)}</uri></author>
-${items.map(post => `<entry><id>${xml(post.url)}</id><title>${xml(post.title)}</title><link href="${xml(post.url)}"/><published>${post.publishDate}</published><updated>${post.publishDate}</updated><summary type="html">${cdata(post.description)}</summary><content type="html">${cdata(post.contentHtml)}</content></entry>`).join('\n')}
+${items.map(post => `<entry><id>${xml(post.url)}</id><title>${xml(post.title)}</title><link href="${xml(post.url)}"/><published>${post.publishDate}</published><updated>${post.updatedDate ?? post.publishDate}</updated><author><name>${xml(post.author)}</name><uri>${xml(post.authorUrl)}</uri></author>${post.tags.map(tag => `<category term="${xml(tag)}"/>`).join('')}<summary type="html">${cdata(post.description)}</summary><content type="html">${cdata(post.contentHtml)}</content></entry>`).join('\n')}
 </feed>`
   yield { content: atom, outputName: 'feed.atom' }
 }

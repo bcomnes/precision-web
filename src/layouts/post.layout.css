@@ -1,0 +1,37 @@
+@import './doc.layout.css';
+
+.blog-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 18px;
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+}
+
+.blog-post-meta address {
+  font-style: normal;
+  font-weight: 650;
+}
+
+.blog-post-meta address a {
+  color: var(--text);
+}
+
+.blog-post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blog-post-tags li {
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-inset);
+  font-size: 0.78rem;
+}

@@ -1,11 +1,28 @@
 import type { AsyncGlobalDataFunction } from '@domstack/static/types.js'
 
-type SourceVars = { blogPost?: unknown, title?: unknown, publishDate?: unknown, description?: unknown }
+type SourceVars = {
+  blogPost?: unknown
+  title?: unknown
+  publishDate?: unknown
+  updatedDate?: unknown
+  description?: unknown
+  author?: unknown
+  authorUrl?: unknown
+  tags?: unknown
+  ogImage?: unknown
+  ogImageAlt?: unknown
+}
 export interface BlogPost {
   path: string
   title: string
   publishDate: string
   description: string
+  updatedDate?: string
+  author: string
+  authorUrl: string
+  tags: string[]
+  ogImage?: string
+  ogImageAlt?: string
   contentHtml: string
 }
 
@@ -31,13 +48,27 @@ const globalData: AsyncGlobalDataFunction<GlobalData, SourceVars, unknown> = asy
     })
     .sort((a, b) => new Date(String(b.vars.publishDate)).valueOf() - new Date(String(a.vars.publishDate)).valueOf())
 
-  const blogPosts = await Promise.all(blogPages.map(async page => ({
-    path: page.pageInfo.path,
-    title: String(page.vars.title ?? 'Untitled'),
-    publishDate: new Date(String(page.vars.publishDate)).toISOString(),
-    description: String(page.vars.description ?? ''),
-    contentHtml: String(await page.renderInnerPage()),
-  })))
+  const blogPosts = await Promise.all(blogPages.map(async page => {
+    const tags = Array.isArray(page.vars.tags)
+      ? page.vars.tags.filter((tag): tag is string => typeof tag === 'string')
+      : []
+    const updatedDate = typeof page.vars.updatedDate === 'string' && !Number.isNaN(new Date(page.vars.updatedDate).valueOf())
+      ? new Date(page.vars.updatedDate).toISOString()
+      : undefined
+    return {
+      path: page.pageInfo.path,
+      title: String(page.vars.title ?? 'Untitled'),
+      publishDate: new Date(String(page.vars.publishDate)).toISOString(),
+      description: String(page.vars.description ?? ''),
+      updatedDate,
+      author: String(page.vars.author ?? 'Bret Comnes'),
+      authorUrl: String(page.vars.authorUrl ?? 'https://bret.io/'),
+      tags,
+      ogImage: typeof page.vars.ogImage === 'string' ? page.vars.ogImage : undefined,
+      ogImageAlt: typeof page.vars.ogImageAlt === 'string' ? page.vars.ogImageAlt : undefined,
+      contentHtml: String(await page.renderInnerPage()),
+    }
+  }))
 
   const postsByYear = new Map<number, BlogPost[]>()
   for (const post of blogPosts) {

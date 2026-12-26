@@ -1,9 +1,20 @@
 ---
-layout: doc
+layout: post
 blogPost: true
 title: "Precision now has a blog"
-publishDate: "2026-12-26T12:00:00.000Z"
 description: "A place for development notes and updates about Precision."
+publishDate: "2026-12-26T12:00:00.000Z"
+updatedDate: "2026-12-26T12:00:00.000Z"
+author: "Bret Comnes"
+authorUrl: "https://bret.io/"
+tags:
+  - Precision
+  - development
+ogType: article
+ogImage: "/img/macos-transfers-dark.webp"
+ogImageAlt: "Precision on macOS connected to a torrent server"
+ogImageWidth: 1800
+ogImageHeight: 1150
 ---
 
 This is the Precision blog. I’ll use it for development notes, release context, and updates that need more room than the changelog.
