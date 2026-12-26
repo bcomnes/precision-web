@@ -3,6 +3,10 @@
 The source for the Precision marketing, setup guide, support, release notes, privacy, license, and about pages.
 The site is built with [domstack](https://domstack.net) and [mine.css](https://mine-css.neocities.org), with Light and Dark styles following the system appearance.
 
+## Screenshot
+
+![Screenshot of Precision](https://neocities.org/site_screenshots/16/12/precisionbt/index.html.540x405.webp)
+
 ## Develop
 
 Install dependencies with `npm install`.
