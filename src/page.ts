@@ -439,13 +439,13 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
         <div id="inspector-platform-panel" class="inspector-image-panel" role="tabpanel" aria-labelledby="inspector-platform-desktop">
           ${inspectorSections.map((item, idx) => html`
             <figure class="inspector-image-item" id="inspector-panel-${item.id}" role="tabpanel" aria-labelledby="inspector-tab-${item.id}" data-inspector-panel="${item.id}" ${idx === 0 ? null : html`hidden`}>
-              <img src="/img/inspector/${item.id}-desktop.png" width="774" height="${item.desktopHeight}" alt="Precision desktop ${item.label} inspector with synthetic Transmission demo data" loading="lazy" />
+              <img src="/img/inspector/${item.id}-desktop.png" srcset="/img/inspector/${item.id}-desktop.png 2x" width="387" height="${Math.ceil(item.desktopHeight / 2)}" alt="Precision desktop ${item.label} inspector with synthetic Transmission demo data" loading="lazy" />
               <figcaption>macOS · ${item.label}</figcaption>
             </figure>
           `)}
           ${inspectorSections.map(item => html`
             <figure class="inspector-image-item" role="tabpanel" aria-labelledby="inspector-tab-${item.id}" data-inspector-mobile-panel="${item.id}" hidden>
-              <img src="/img/inspector/${item.id}-ios.png" width="1206" height="2622" alt="Precision iPhone ${item.label} inspector with synthetic Transmission demo data" loading="lazy" />
+              <img src="/img/inspector/${item.id}-ios.png" srcset="/img/inspector/${item.id}-ios.png 2x" width="603" height="1311" alt="Precision iPhone ${item.label} inspector with synthetic Transmission demo data" loading="lazy" />
               <figcaption>iPhone · ${item.label}</figcaption>
             </figure>
           `)}
