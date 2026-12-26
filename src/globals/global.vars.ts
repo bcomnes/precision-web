@@ -56,7 +56,7 @@ const latestReleaseUrl = `${githubUrl}/releases/latest`
 const globalVars: GlobalVars = {
   siteName: 'Precision',
   siteUrl: 'https://precisionbt.org',
-  description: 'A native SwiftUI remote client for Transmission, qBittorrent, and rTorrent on macOS, iPhone, and iPad.',
+  description: 'A native RPC client app for Transmission, qBittorrent, and rTorrent on macOS, iPhone, and iPad.',
   ogImage: '/img/macos-transfers-dark.webp',
   ogImageAlt: 'Precision on macOS connected to a torrent server',
   ogImageWidth: 1800,

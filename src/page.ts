@@ -188,7 +188,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
       <p class="hero-eyebrow">${vars.requirements}</p>
       <h1 class="hero-title">Precision</h1>
       <p class="hero-subtitle">
-        A fast, focused SwiftUI client for Transmission, qBittorrent, and rTorrent across Mac, iPhone, and iPad.
+        A native RPC client app for Transmission, qBittorrent, and rTorrent across Mac, iPhone, and iPad.
       </p>
       <div class="hero-actions">
         ${appStoreBadge(vars.appStoreUrl)}
