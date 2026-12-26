@@ -187,7 +187,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
         </a>
       </div>
       <p class="hero-meta">
-        ${vars.appStoreUrl ? '' : 'App Store coming soon · '}A HifiWi.fi product · Source-available · Zero telemetry
+        ${vars.appStoreUrl ? '' : 'App Store coming soon · '}A HifiWi.fi product · Source-available · Self-hosted, private, and secure
       </p>
 
       <div class="client-callouts" aria-label="Supported torrent clients">
