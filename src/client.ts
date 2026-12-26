@@ -1,6 +1,15 @@
 import { initPhotoLightbox } from './lightbox.ts'
 import { initPiecesDemo } from './pieces-demo.ts'
 
+function updateTabPanels (update: () => void, animate: boolean): void {
+  if (!animate || typeof document.startViewTransition !== 'function') {
+    update()
+    return
+  }
+
+  document.startViewTransition(update)
+}
+
 function initServerTabs (): void {
   const container = document.querySelector<HTMLElement>('[data-server-tabs]')
   if (!container) return
@@ -43,10 +52,12 @@ function initServerTabs (): void {
 
     positionIndicator(targetTab, shouldAnimate)
 
-    for (const panel of panels) {
-      const isActive = panel.id === targetId
-      panel.hidden = !isActive
-    }
+    updateTabPanels(() => {
+      for (const panel of panels) {
+        const isActive = panel.id === targetId
+        panel.hidden = !isActive
+      }
+    }, shouldAnimate)
 
     if (moveFocus) {
       targetTab.focus()
@@ -111,7 +122,12 @@ function initInspectorGallery (): void {
 
   const platformTabs = [...gallery.querySelectorAll<HTMLButtonElement>('[data-inspector-platform]')]
   const sectionTabs = [...gallery.querySelectorAll<HTMLButtonElement>('[data-inspector-tab]')]
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let currentSelection = ''
   const activate = (platform: 'desktop' | 'ios', section: string, focus?: HTMLButtonElement): void => {
+    const selection = `${platform}:${section}`
+    const shouldAnimate = currentSelection !== '' && selection !== currentSelection && !reducedMotion.matches
+    currentSelection = selection
     for (const tab of platformTabs) {
       const selected = tab.dataset.inspectorPlatform === platform
       tab.setAttribute('aria-selected', String(selected))
@@ -122,12 +138,14 @@ function initInspectorGallery (): void {
       tab.setAttribute('aria-selected', String(selected))
       tab.tabIndex = selected ? 0 : -1
     }
-    for (const panel of gallery.querySelectorAll<HTMLElement>('[data-inspector-panel], [data-inspector-mobile-panel]')) {
-      const mobilePanel = panel.hasAttribute('data-inspector-mobile-panel')
-      const sectionMatches = panel.dataset.inspectorPanel === section || panel.dataset.inspectorMobilePanel === section
-      const platformMatches = platform === 'ios' ? mobilePanel : !mobilePanel
-      panel.hidden = !sectionMatches || !platformMatches
-    }
+    updateTabPanels(() => {
+      for (const panel of gallery.querySelectorAll<HTMLElement>('[data-inspector-panel], [data-inspector-mobile-panel]')) {
+        const mobilePanel = panel.hasAttribute('data-inspector-mobile-panel')
+        const sectionMatches = panel.dataset.inspectorPanel === section || panel.dataset.inspectorMobilePanel === section
+        const platformMatches = platform === 'ios' ? mobilePanel : !mobilePanel
+        panel.hidden = !sectionMatches || !platformMatches
+      }
+    }, shouldAnimate)
     const devicePanel = gallery.querySelector<HTMLElement>('#inspector-platform-panel')
     devicePanel?.setAttribute('aria-labelledby', platform === 'desktop' ? 'inspector-platform-desktop' : 'inspector-platform-ios')
     focus?.focus()

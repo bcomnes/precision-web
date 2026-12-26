@@ -41,7 +41,7 @@ export interface GlobalVars {
   tailscaleUrl: string
   licenseName: string
   year: number
-  requirements: string
+  platforms: string
   basePath: string
   defaultStyle: boolean
   navLinks: NavLink[]
@@ -76,7 +76,7 @@ const globalVars: GlobalVars = {
   tailscaleUrl: 'https://tailscale.com/',
   licenseName: 'Prosperity Public License 3.0.0',
   year: 2026,
-  requirements: 'macOS 14+ · iOS 17+ · iPadOS 17+',
+  platforms: 'Mac · iPhone · iPad',
   basePath: '',
   defaultStyle: false,
   navLinks: [

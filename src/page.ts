@@ -30,7 +30,7 @@ const servers: ServerSpec[] = [
     id: 'transmission',
     name: 'Transmission',
     badge: 'Transmission 4.1+ JSON-RPC',
-    callout: 'Version 4.1+',
+    callout: 'Transmission RPC',
     logoLight: '/img/client-transmission-light.webp',
     logoDark: '/img/client-transmission-dark.webp',
     logoAlt: 'Transmission icon',
@@ -54,7 +54,7 @@ const servers: ServerSpec[] = [
     id: 'qbittorrent',
     name: 'qBittorrent',
     badge: 'qBittorrent 5.2+ Web UI',
-    callout: 'Version 5.2+',
+    callout: 'Web API',
     logoLight: '/img/client-qbittorrent-light.webp',
     logoDark: '/img/client-qbittorrent-dark.webp',
     logoAlt: 'qBittorrent icon',
@@ -78,7 +78,7 @@ const servers: ServerSpec[] = [
     id: 'rtorrent',
     name: 'rTorrent',
     badge: 'rTorrent 0.16.0+ JSON-RPC',
-    callout: 'Version 0.16.0+',
+    callout: 'JSON-RPC gateway',
     logoLight: '/img/client-rtorrent-light.webp',
     logoDark: '/img/client-rtorrent-dark.webp',
     logoAlt: 'rTorrent terminal icon',
@@ -194,7 +194,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
       <div class="hero-icon-wrap">
         ${brandIcon('hero-app-icon', 280, 'Precision app icon')}
       </div>
-      <p class="hero-eyebrow">${vars.requirements}</p>
+      <p class="hero-eyebrow">${vars.platforms}</p>
       <h1 class="hero-title">Precision</h1>
       <p class="hero-subtitle">
         A native RPC client app for Transmission, qBittorrent, and rTorrent across Mac, iPhone, and iPad.
@@ -439,13 +439,19 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
         <div id="inspector-platform-panel" class="inspector-image-panel" role="tabpanel" aria-labelledby="inspector-platform-desktop">
           ${inspectorSections.map((item, idx) => html`
             <figure class="inspector-image-item" id="inspector-panel-${item.id}" role="tabpanel" aria-labelledby="inspector-tab-${item.id}" data-inspector-panel="${item.id}" ${idx === 0 ? null : html`hidden`}>
-              <img src="/img/inspector/${item.id}-desktop.png" srcset="/img/inspector/${item.id}-desktop.png 2x" width="387" height="${Math.ceil(item.desktopHeight / 2)}" alt="Precision desktop ${item.label} inspector with synthetic Transmission demo data" loading="lazy" />
+              <picture>
+                <source media="(prefers-color-scheme: light)" srcset="/img/inspector/${item.id}-desktop-light.jpg 2x" type="image/jpeg" />
+                <img src="/img/inspector/${item.id}-desktop.png" srcset="/img/inspector/${item.id}-desktop.png 2x" width="387" height="${Math.ceil(item.desktopHeight / 2)}" alt="Precision desktop ${item.label} inspector with synthetic Transmission demo data" loading="lazy" />
+              </picture>
               <figcaption>macOS · ${item.label}</figcaption>
             </figure>
           `)}
           ${inspectorSections.map(item => html`
             <figure class="inspector-image-item" role="tabpanel" aria-labelledby="inspector-tab-${item.id}" data-inspector-mobile-panel="${item.id}" hidden>
-              <img src="/img/inspector/${item.id}-ios.png" srcset="/img/inspector/${item.id}-ios.png 2x" width="603" height="1311" alt="Precision iPhone ${item.label} inspector with synthetic Transmission demo data" loading="lazy" />
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="/img/inspector/${item.id}-ios-dark.png 2x" type="image/png" />
+                <img src="/img/inspector/${item.id}-ios.png" srcset="/img/inspector/${item.id}-ios.png 2x" width="603" height="1311" alt="Precision iPhone ${item.label} inspector with synthetic Transmission demo data" loading="lazy" />
+              </picture>
               <figcaption>iPhone · ${item.label}</figcaption>
             </figure>
           `)}
@@ -627,21 +633,21 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
       <div class="platform-grid" data-reveal>
         <article class="platform-card">
           <div class="card-icon">${renderIcon('laptop')}</div>
-          <h3 class="card-title">macOS 14+</h3>
+          <h3 class="card-title">Mac</h3>
           <p class="card-body">
             Native three-column split view, customizable toolbar, multiple selection, keyboard shortcuts, and remote folder handoff to SFTP apps like Transmit.
           </p>
         </article>
         <article class="platform-card">
           <div class="card-icon">${renderIcon('tablet')}</div>
-          <h3 class="card-title">iPadOS 17+</h3>
+          <h3 class="card-title">iPad</h3>
           <p class="card-body">
             Spacious landscape three-column workspace, sortable peer tables, quick Turtle Mode toolbar toggle, and compact rows for dense monitoring.
           </p>
         </article>
         <article class="platform-card">
           <div class="card-icon">${renderIcon('phone')}</div>
-          <h3 class="card-title">iOS 17+</h3>
+          <h3 class="card-title">iPhone</h3>
           <p class="card-body">
             Adaptive navigation with pinned filter bars, 44-point file controls, Dynamic Type scaling, and floating server switching built for one-handed checks.
           </p>
@@ -677,7 +683,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
       ${brandIcon('cta-app-icon', 160)}
       <h2 class="cta-title">Ready when your server is.</h2>
       <p class="cta-subtitle">
-        Requires a running Transmission 4.1+, qBittorrent 5.2+, or rTorrent 0.16.0+ server and macOS 14+ or iOS/iPadOS 17+.
+        Connect to a compatible Transmission, qBittorrent, or rTorrent server.
       </p>
       <div class="hero-actions">
         ${appStoreBadge(vars.appStoreUrl)}

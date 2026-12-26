@@ -34,6 +34,11 @@ No.
 Precision is strictly a remote control client with no local torrent engine or download directory.
 Your Transmission, qBittorrent, or rTorrent server handles downloading and seeding, so transfers continue uninterrupted when you close the app or lock your device.
 
+## Which devices, operating systems, and torrent server versions are supported?
+
+Precision runs on macOS 14 or later, iOS 17 or later, and iPadOS 17 or later.
+It connects to Transmission 4.1 or later, qBittorrent 5.2 or later, and rTorrent 0.16.0 or later.
+
 ## Can I connect over the internet?
 
 Yes.

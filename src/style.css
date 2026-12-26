@@ -745,6 +745,7 @@ html.js-reveal [data-reveal].is-settled {
 }
 
 .server-panel {
+  view-transition-name: server-panel;
   width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr);
@@ -839,8 +840,41 @@ html.js-reveal [data-reveal].is-settled {
 }
 
 .inspector-image-item {
+  view-transition-name: inspector-panel;
   margin: 0 auto;
-  max-width: 1120px;
+  max-width: 603px;
+}
+
+.inspector-image-item[data-inspector-panel] {
+  max-width: 387px;
+}
+
+::view-transition-old(server-panel),
+::view-transition-old(inspector-panel) {
+  animation: tab-panel-out 180ms var(--ease) both;
+}
+
+::view-transition-new(server-panel),
+::view-transition-new(inspector-panel) {
+  animation: tab-panel-in 240ms var(--ease) both;
+}
+
+@keyframes tab-panel-out {
+  to { opacity: 0; transform: translateY(-5px); }
+}
+
+@keyframes tab-panel-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(server-panel),
+  ::view-transition-new(server-panel),
+  ::view-transition-old(inspector-panel),
+  ::view-transition-new(inspector-panel) {
+    animation: none;
+  }
 }
 
 .inspector-image-item[hidden] {
