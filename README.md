@@ -17,5 +17,8 @@ Run `npm run preview` to serve a production build locally.
 
 ## Deploy
 
-The GitHub Actions workflow deploys the built site to Neocities.
-Add the site API key as the `NEOCITIES_API_TOKEN` repository secret, then run the workflow from Actions or push to its configured branch.
+Run `npm run deploy` to build the site and upload changed files to Neocities without deleting remote files.
+Run `npm run deploy:preview` to build the site and preview the upload without sending files.
+Set `NEOCITIES_API_TOKEN` and `ASYNC_NEOCITIES_SITE_NAME` in your shell, or authenticate with the interactive CLI and add the site name to `deploy-to-neocities.json`.
+The GitHub Actions workflow continues to deploy on pushes to its configured branch and can also be run manually.
+Keep API keys out of the repository.
