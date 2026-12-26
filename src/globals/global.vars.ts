@@ -20,6 +20,7 @@ export interface FooterColumn {
 
 export interface GlobalVars {
   siteName: string
+  siteUrl: string
   description: string
   ogImage: string
   appStoreUrl: string
@@ -51,6 +52,7 @@ const latestReleaseUrl = `${githubUrl}/releases/latest`
 
 const globalVars: GlobalVars = {
   siteName: 'Precision',
+  siteUrl: 'https://precisionbt.org',
   description: 'A native SwiftUI remote client for Transmission, qBittorrent, and rTorrent on macOS, iPhone, and iPad.',
   ogImage: '/img/macos-transfers-dark.webp',
   // TODO: Set live App Store URL once published.
@@ -78,6 +80,7 @@ const globalVars: GlobalVars = {
     { label: 'Features', href: '/#features' },
     { label: 'Guide', href: '/guide/' },
     { label: 'Support', href: '/support/' },
+    { label: 'Blog', href: '/blog/' },
   ],
   guideLinks: [
     {
@@ -119,6 +122,7 @@ const globalVars: GlobalVars = {
         { label: 'Servers', href: '/#servers' },
         { label: 'Features', href: '/#features' },
         { label: 'Release Notes', href: '/releases/' },
+        { label: 'Blog', href: '/blog/' },
       ],
     },
     {

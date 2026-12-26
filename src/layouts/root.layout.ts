@@ -60,12 +60,20 @@ export default function rootLayout ({
         <meta name="color-scheme" content="light dark" />
         <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#0e0f12" media="(prefers-color-scheme: dark)" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="${siteName}" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="description" content="${description}" />
         ${noindex ? html`<meta name="robots" content="noindex" />` : null}
         <title>${fullTitle}</title>
 
+        <link rel="icon" type="image/png" sizes="32x32" href="${prefixAsset('/img/favicon-32.png', basePath)}" />
         <link rel="icon" type="image/png" sizes="64x64" href="${prefixAsset('/img/favicon-64.png', basePath)}" />
         <link rel="apple-touch-icon" sizes="180x180" href="${prefixAsset('/img/apple-touch-icon.png', basePath)}" />
+        <link rel="manifest" href="${prefixAsset('/site.webmanifest', basePath)}" />
+        <link rel="alternate" type="application/feed+json" title="${siteName} JSON Feed" href="${prefixAsset('/feed.json', basePath)}" />
+        <link rel="alternate" type="application/rss+xml" title="${siteName} RSS Feed" href="${prefixAsset('/feed.rss', basePath)}" />
+        <link rel="alternate" type="application/atom+xml" title="${siteName} Atom Feed" href="${prefixAsset('/feed.atom', basePath)}" />
 
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="${siteName}" />

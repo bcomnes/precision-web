@@ -16,6 +16,8 @@ const expectedPages = [
   'privacy/index.html',
   'license/index.html',
   'about/index.html',
+  'blog/index.html',
+  'blog/2026/precision-blog/index.html',
   'not_found.html',
 ] as const
 
@@ -71,7 +73,10 @@ test('builds all expected pages with mine.css theme, system color-scheme, and ad
 
   const home = await build.readOutput('index.html')
   assert.match(home, /<title>Precision<\/title>/, 'Homepage title should be Precision')
-  assert.match(home, /<p class="hero-brand-name">Precision<\/p>/, 'Hero app icon should be labeled Precision')
+  assert.match(home, /<h1 class="hero-title">Precision<\/h1>/, 'Hero title should be Precision')
+  assert.doesNotMatch(home, /class="hero-brand-name"/, 'Hero should not repeat the app name under the icon')
+  assert.match(home, /rel="manifest" href="\/site\.webmanifest"/, 'Homepage should link the home screen manifest')
+  assert.match(home, /name="apple-mobile-web-app-capable" content="yes"/, 'Homepage should enable iOS home screen mode')
   assert.match(home, /rebuilt it in SwiftUI, added iOS support, and connected it over RPC/, 'Homepage should explain Precision’s origin')
   assert.match(home, /Bulk Torrent Add/, 'Homepage should highlight bulk torrent adding')
   assert.match(home, /remembered top-level folders/, 'Homepage should highlight remembered download folders')
@@ -79,6 +84,25 @@ test('builds all expected pages with mine.css theme, system color-scheme, and ad
   assert.match(home, /<source[^>]*srcset="\/img\/icon-dark\.webp"[^>]*media="\(prefers-color-scheme: dark\)"/, 'homepage missing detailed dark icon <source>')
   const h1Matches = home.match(/<h1\b/g) ?? []
   assert.equal(h1Matches.length, 1, 'Homepage should have exactly one <h1>')
+
+  const blog = await build.readOutput('blog/index.html')
+  assert.match(blog, /Precision now has a blog/, 'Blog index should list its post')
+  assert.match(blog, /href="\/blog\/2026\/precision-blog\/"/, 'Blog index should link to its post')
+  const blogPost = await build.readOutput('blog/2026/precision-blog/index.html')
+  assert.match(blogPost, /This is the Precision blog/, 'Blog post should render Markdown content')
+  assert.match(blogPost, /class="doc-page"/, 'Blog post should use the existing document layout')
+
+  const manifest = JSON.parse(await build.readOutput('site.webmanifest')) as { icons: Array<{ src: string }> }
+  assert.equal(manifest.icons.length, 2, 'Manifest should include standard and maskable home screen icons')
+  for (const icon of manifest.icons) assert.ok(await resolveBuiltAsset(build.dest, icon.src), `Manifest icon does not exist: ${icon.src}`)
+  for (const feed of ['feed.json', 'feed.rss', 'feed.atom']) {
+    const feedContent = await build.readOutput(feed)
+    assert.ok(feedContent.length > 0, `${feed} should be generated`)
+  }
+  const jsonFeed = JSON.parse(await build.readOutput('feed.json')) as { items: Array<{ title: string }> }
+  assert.equal(jsonFeed.items[0]?.title, 'Precision now has a blog', 'JSON Feed should include the blog post')
+  assert.match(await build.readOutput('feed.rss'), /<rss version="2\.0">/, 'RSS feed should be RSS 2.0')
+  assert.match(await build.readOutput('feed.atom'), /<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom">/, 'Atom feed should use the Atom namespace')
 
   // Every <img> rendered on the homepage must be a -light.webp inside a <picture> paired with a -dark.webp <source>.
   const imgTags = [...home.matchAll(/<img\b[^>]*>/g)].map(match => match[0])
