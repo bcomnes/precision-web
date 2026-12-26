@@ -61,8 +61,7 @@ const globalVars: GlobalVars = {
   ogImageAlt: 'Precision logo beside the Precision name and “A native RPC client app” tagline on a dark background',
   ogImageWidth: 1734,
   ogImageHeight: 907,
-  // TODO: Set live App Store URL once published.
-  appStoreUrl: '',
+  appStoreUrl: '/app-store/',
   githubUrl,
   issuesUrl,
   newIssueUrl: `${issuesUrl}/new`,

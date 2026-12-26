@@ -7,7 +7,7 @@ export interface SiteHeaderProps {
   currentPath: string
   siteName: string
   navLinks: NavLink[]
-  githubUrl: string
+  appStoreUrl: string
 }
 
 function isCurrentRoute (href: string, currentPath: string): boolean {
@@ -21,7 +21,7 @@ export function siteHeader ({
   currentPath,
   siteName,
   navLinks,
-  githubUrl,
+  appStoreUrl,
 }: SiteHeaderProps): HtmlResult {
   return html`
     <header class="site-header" data-site-header>
@@ -44,9 +44,9 @@ export function siteHeader ({
         </nav>
 
         <div class="site-header-actions">
-          <a class="header-cta" href="${githubUrl}" rel="noopener noreferrer">
-            ${renderIcon('github', 'header-cta-icon')}
-            <span>GitHub</span>
+          <a class="header-cta" href="${appStoreUrl}">
+            ${renderIcon('arrow-up-right', 'header-cta-icon')}
+            <span>App Store</span>
           </a>
 
           <button
@@ -75,8 +75,8 @@ export function siteHeader ({
             >${link.label}</a>`
           })}
           <div class="mobile-nav-divider" role="separator"></div>
-          <a class="mobile-nav-link mobile-nav-external" href="${githubUrl}" rel="noopener noreferrer">
-            <span>View on GitHub</span>
+          <a class="mobile-nav-link mobile-nav-external" href="${appStoreUrl}">
+            <span>App Store</span>
             ${renderIcon('arrow-up-right')}
           </a>
         </div>

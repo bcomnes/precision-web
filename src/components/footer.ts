@@ -32,7 +32,7 @@ export function siteFooter ({
               <span class="footer-brand-name">${siteName}</span>
             </a>
             <p class="footer-tagline">
-              A native SwiftUI remote for Transmission, qBittorrent, and rTorrent on Mac, iPhone, and iPad.
+              A native RPC client app for Transmission, qBittorrent, and rTorrent on macOS, iPhone, and iPad.
             </p>
             <a class="footer-maker" href="${makerUrl}" rel="noopener noreferrer" aria-label="A ${maker} product">
               <picture class="footer-maker-logo">

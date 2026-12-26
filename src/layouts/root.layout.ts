@@ -48,6 +48,7 @@ export default function rootLayout ({
     updatedDate,
     tags = [],
     githubUrl,
+    appStoreUrl,
     maker,
     makerUrl,
     domstackUrl,
@@ -128,7 +129,7 @@ export default function rootLayout ({
       </head>
       <body class="${isHome ? 'page-home' : 'page-inner'}">
         <a class="skip-link" href="#main">Skip to content</a>
-        ${siteHeader({ currentPath, siteName, navLinks, githubUrl })}
+        ${siteHeader({ currentPath, siteName, navLinks, appStoreUrl })}
         <main id="main" class="site-main" tabindex="-1">
           ${typeof children === 'string' ? raw(children) : children}
         </main>

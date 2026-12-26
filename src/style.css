@@ -391,6 +391,10 @@ html.js-reveal [data-reveal].is-settled {
   gap: 12px;
 }
 
+.hero-actions .btn {
+  border-radius: 8px;
+}
+
 .hero-meta {
   margin: 18px 0 0;
   font-size: 0.84rem;
