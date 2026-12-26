@@ -112,9 +112,11 @@ Each source path below was reviewed for actionable issues.
 - [x] `src/privacy/page.md` — Reviewed; no actionable issue found.
 - [x] `src/releases/page.md` — Reviewed; no actionable issue found.
 - [x] `src/site.webmanifest` — Updated the rounded transparent 512px icon to use the `any` purpose so browsers preserve its alpha corners.
-- [x] `src/style.css` — Tab panels use smooth view transitions with reduced-motion support, inspector images are constrained to their 2× CSS widths, and scroll reveals use a longer eased transition with less travel.
+- [x] `src/style.css` — Tab panels use smooth view transitions with reduced-motion support, overflowing tab bars hide their scrollbars while remaining scrollable, inspector images are constrained to their 2× CSS widths, and scroll reveals use a longer eased transition with less travel.
 - [x] `src/support/page.md` — Added the supported Apple OS and torrent server version requirements to the FAQ.
 - [x] `src/support/style.css` — Reviewed; no actionable issue found.
+- [x] `test.ts` — Build checks require intrinsic width and height on every image across the generated pages.
+- [x] `playwright/site.spec.js` — Mobile browser check verifies overflowing tab bars hide their scrollbars while retaining horizontal scrolling.
 
 ## Playwright page screenshots
 
@@ -148,6 +150,7 @@ Each page was captured full-page to /private/tmp/precision-web-audit-shots/ and 
 ## Image pixel-density audit
 
 Every image asset in `src/img/` was inspected for its encoded pixel dimensions and alpha channel; browser display density is measured as encoded pixels divided by rendered CSS pixels because browsers ignore file PPI metadata.
+- Every rendered `<img>` on the generated site pages has numeric `width` and `height` attributes so the browser can reserve its layout space before loading the image.
 - Favicon PNGs now use a transparent rounded mark at 32×32 and 64×64 pixels; the 180×180 Apple touch icon and 192×192/512×512 web app icons already have transparent rounded corners.
 - App Store badges render at 132×44 CSS pixels from 528×176 sources (4×).
 - Provider logos use 256×256 sources at 20, 36, or 48 CSS pixels (5.3× to 12.8×).

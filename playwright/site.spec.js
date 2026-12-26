@@ -176,6 +176,28 @@ test('server switcher supports clicks and keyboard navigation', async ({ page })
   await expect(page.locator('#panel-rtorrent')).toBeVisible()
 })
 
+test('overflowing tab bars hide scrollbars and remain horizontally scrollable', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto('/')
+  const tabBars = page.locator('.server-tablist, .inspector-platform-tabs, .inspector-section-tabs')
+  for (const tabBar of await tabBars.all()) {
+    const state = await tabBar.evaluate(element => {
+      const style = getComputedStyle(element)
+      return {
+        overflowing: element.scrollWidth > element.clientWidth,
+        scrollbarWidth: style.scrollbarWidth,
+        scrollWidth: element.scrollWidth,
+        clientWidth: element.clientWidth,
+      }
+    })
+    expect(state.scrollbarWidth).toBe('none')
+    if (state.overflowing) {
+      await tabBar.evaluate(element => { element.scrollLeft = element.scrollWidth })
+      expect(await tabBar.evaluate(element => element.scrollLeft)).toBeGreaterThan(0)
+    }
+  }
+})
+
 test('PhotoSwipe lightbox animates between slides, follows active slide into view, reveals hidden tabs, and restores focus', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')

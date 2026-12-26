@@ -671,6 +671,13 @@ html.js-reveal [data-reveal].is-settled {
   gap: 2px;
   max-width: 100%;
   overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.server-tablist::-webkit-scrollbar,
+.inspector-platform-tabs::-webkit-scrollbar,
+.inspector-section-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .server-tab-indicator {
@@ -804,6 +811,7 @@ html.js-reveal [data-reveal].is-settled {
   gap: 3px;
   max-width: 100%;
   overflow-x: auto;
+  scrollbar-width: none;
   padding: 4px;
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);

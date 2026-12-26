@@ -69,6 +69,8 @@ test('builds all expected pages with mine.css theme, system color-scheme, and ad
 
     for (const tag of html.matchAll(/<img\b[^>]*>/g)) {
       assert.match(tag[0], /\balt="/, `Image missing alt attribute in ${rel}: ${tag[0]}`)
+      assert.match(tag[0], /\bwidth="[1-9][0-9]*"/, `Image missing intrinsic width in ${rel}: ${tag[0]}`)
+      assert.match(tag[0], /\bheight="[1-9][0-9]*"/, `Image missing intrinsic height in ${rel}: ${tag[0]}`)
     }
   }
 
