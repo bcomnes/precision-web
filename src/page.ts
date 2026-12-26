@@ -110,7 +110,7 @@ const features: FeatureItem[] = [
   {
     icon: 'cloud',
     title: 'Keychain & iCloud Sync',
-    body: 'Credentials live in Apple Keychain and stay bound to their endpoint. Sync server profiles across devices via iCloud Keychain in provisioned builds.',
+    body: 'Credentials live in Apple Keychain and stay bound to their endpoint. Sync server profiles privately across your Apple devices via iCloud Keychain.',
   },
   {
     icon: 'download',

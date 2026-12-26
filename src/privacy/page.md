@@ -27,7 +27,7 @@ When you use the optional **Open in remote app** action on Mac, Precision hands 
 ## Credentials and Keychain storage
 
 - Server usernames and passwords are stored exclusively in **Apple Keychain**, bound to the configured endpoint.
-- In sync-enabled builds, complete server profiles can sync through your own **iCloud Keychain**, governed by Apple’s iCloud encryption and privacy policies.
+- Server profiles can optionally sync across your devices through your own **iCloud Keychain**, governed by Apple’s iCloud encryption and privacy policies.
 - App preferences (such as refresh interval, sorting choice, and compact view) remain device-local.
 - Tracker announce URL passkeys are never shown in sidebar filters or host groupings.
 

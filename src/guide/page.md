@@ -85,7 +85,7 @@ You can customize the prefix for server path mapping or disable the action per p
 
 ## iCloud Keychain server sync
 
-In provisioned builds, server profiles and credentials can sync through your own iCloud Keychain:
+Server profiles and credentials can sync across your devices through your own iCloud Keychain:
 
 1. Sign into the same Apple Account on each Mac, iPhone, and iPad.
 2. Enable **Passwords & Keychain** under iCloud settings on each device.

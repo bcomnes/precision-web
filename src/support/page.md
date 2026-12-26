@@ -65,8 +65,8 @@ For `.torrent` files on iOS/iPadOS 26 and later, you can use **Get Info → Alwa
 
 ## How are my credentials protected?
 
-On local development builds, profile metadata lives in Application Support while passwords remain exclusively in Apple Keychain, bound to their endpoint.
-In sync-enabled builds, each complete profile is stored inside a single synchronizable iCloud Keychain item.
+Server credentials are stored exclusively in Apple Keychain and stay bound to their configured endpoint.
+When you enable iCloud Keychain sync, server profiles and credentials sync privately across your Mac, iPhone, and iPad through your own Apple Account.
 Tracker URLs are deduplicated by host in the sidebar and never display announce passkeys.
 
 ## Report a bug or request a feature

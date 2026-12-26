@@ -29,7 +29,7 @@ Follow the repository history and tags for exact build revisions and commit logs
 
 - Bounded offline Swift bencode reader for previewing local `.torrent` files before upload, with folder selection, file priorities, and duplicate tracker merging.
 - Optional **Move local .torrent files to Trash after adding** on Mac, executed only after a confirmed new addition.
-- Keychain credential storage bound to each endpoint, with optional iCloud Keychain synchronization in provisioned builds.
+- Keychain credential storage bound to each endpoint, with optional iCloud Keychain synchronization across devices.
 - Fail-closed magnet link copying and sharing that protects private, unknown-privacy, and incomplete transfers.
 
 ---
