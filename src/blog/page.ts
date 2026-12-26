@@ -10,6 +10,12 @@ const blogIndex: PageFunction<GlobalVars, string, BlogPageData> = ({ data }) => 
     <div class="blog-index">
       <h1>Blog</h1>
       <p>Notes and updates about Precision and its development.</p>
+      <nav class="blog-archives" aria-label="Blog archives">
+        <h2>Archives</h2>
+        <ul>
+          ${data.blogIndexes.map(index => html`<li><a href="/blog/${index.year}/">${index.year}</a><span>${index.posts.length} ${index.posts.length === 1 ? 'post' : 'posts'}</span></li>`)}
+        </ul>
+      </nav>
       <ol class="blog-post-list">
         ${data.blogPosts.map(post => html`
           <li>
@@ -26,7 +32,7 @@ const blogIndex: PageFunction<GlobalVars, string, BlogPageData> = ({ data }) => 
 export const vars = {
   title: 'Blog',
   layout: 'root',
-  dataDeps: ['blogPosts'] satisfies DataDeps<BlogPageData>,
+  dataDeps: ['blogIndexes', 'blogPosts'] satisfies DataDeps<BlogPageData>,
 }
 
 export default blogIndex

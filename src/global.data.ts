@@ -9,12 +9,19 @@ export interface BlogPost {
   contentHtml: string
 }
 
-export interface GlobalData {
-  blogPosts: BlogPost[]
+export interface BlogIndex {
+  year: number
+  posts: BlogPost[]
 }
 
-export type BlogPageData = Pick<GlobalData, 'blogPosts'>
+export interface GlobalData {
+  blogPosts: BlogPost[]
+  blogIndexes: BlogIndex[]
+}
+
+export type BlogPageData = Pick<GlobalData, 'blogIndexes' | 'blogPosts'>
 export type FeedData = Pick<GlobalData, 'blogPosts'>
+export type BlogIndexesPagesData = Pick<GlobalData, 'blogIndexes'>
 
 const globalData: AsyncGlobalDataFunction<GlobalData, SourceVars, unknown> = async ({ pages }) => {
   const blogPages = pages.filter(page => page.vars.blogPost === true)
@@ -32,7 +39,17 @@ const globalData: AsyncGlobalDataFunction<GlobalData, SourceVars, unknown> = asy
     contentHtml: String(await page.renderInnerPage()),
   })))
 
-  return { blogPosts }
+  const postsByYear = new Map<number, BlogPost[]>()
+  for (const post of blogPosts) {
+    const year = new Date(post.publishDate).getUTCFullYear()
+    const posts = postsByYear.get(year) ?? []
+    posts.push(post)
+    postsByYear.set(year, posts)
+  }
+  const blogIndexes = [...postsByYear].map(([year, posts]) => ({ year, posts }))
+    .sort((a, b) => b.year - a.year)
+
+  return { blogPosts, blogIndexes }
 }
 
 export default globalData

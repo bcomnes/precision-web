@@ -18,22 +18,12 @@ function initServerTabs (): void {
   tablist.classList.add('has-indicator')
   container.classList.add('is-enhanced')
 
-  const cleanupTimers = new WeakMap<HTMLElement, number>()
   let currentIndex = -1
 
   const positionIndicator = (targetTab: HTMLButtonElement, animate: boolean): void => {
     indicator.classList.toggle('is-animated', animate && !reducedMotion.matches)
     indicator.style.width = `${targetTab.offsetWidth}px`
     indicator.style.transform = `translate3d(${targetTab.offsetLeft}px, 0, 0)`
-  }
-
-  const clearPanelAnimation = (panel: HTMLElement): void => {
-    const existingTimer = cleanupTimers.get(panel)
-    if (existingTimer !== undefined) {
-      window.clearTimeout(existingTimer)
-      cleanupTimers.delete(panel)
-    }
-    panel.classList.remove('is-entering')
   }
 
   const activate = (targetTab: HTMLButtonElement, moveFocus = false, animate = true): void => {
@@ -43,7 +33,6 @@ function initServerTabs (): void {
     const nextIndex = tabs.indexOf(targetTab)
     const prevIndex = currentIndex
     const shouldAnimate = animate && prevIndex !== -1 && nextIndex !== prevIndex && !reducedMotion.matches
-    const direction = nextIndex > prevIndex ? 1 : -1
     currentIndex = nextIndex
 
     for (const tab of tabs) {
@@ -57,20 +46,6 @@ function initServerTabs (): void {
     for (const panel of panels) {
       const isActive = panel.id === targetId
       panel.hidden = !isActive
-      clearPanelAnimation(panel)
-
-      if (isActive && shouldAnimate) {
-        panel.style.setProperty('--panel-enter-x', `${direction * 18}px`)
-        // Force a reflow so repeated rapid switches restart the animation cleanly.
-        panel.getBoundingClientRect()
-        panel.classList.add('is-entering')
-
-        const finish = (): void => {
-          clearPanelAnimation(panel)
-        }
-        panel.addEventListener('animationend', finish, { once: true })
-        cleanupTimers.set(panel, window.setTimeout(finish, 400))
-      }
     }
 
     if (moveFocus) {
@@ -130,6 +105,45 @@ function initServerTabs (): void {
   document.fonts?.ready.then(resyncIndicator)
 }
 
+function initScrollReveal (): void {
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))
+  if (items.length === 0) return
+
+  const settle = (element: HTMLElement): void => {
+    element.classList.add('is-visible', 'is-settled')
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    for (const item of items) settle(item)
+    return
+  }
+
+  const revealThreshold = window.innerHeight + 40
+  const pending: HTMLElement[] = []
+  for (const item of items) {
+    if (item.getBoundingClientRect().top < revealThreshold) settle(item)
+    else pending.push(item)
+  }
+  if (pending.length === 0) return
+
+  document.documentElement.classList.add('js-reveal')
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      const element = entry.target as HTMLElement
+      element.classList.add('is-visible')
+      element.addEventListener('transitionend', () => element.classList.add('is-settled'), { once: true })
+      window.setTimeout(() => element.classList.add('is-settled'), 500)
+      observer.unobserve(element)
+    }
+  }, { threshold: 0.01, rootMargin: '0px 0px 40px 0px' })
+
+  for (const item of pending) observer.observe(item)
+}
+
 initServerTabs()
 initPiecesDemo()
 initPhotoLightbox({ gallery: '#main', followSlide: true })
+initScrollReveal()
