@@ -253,6 +253,18 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
     </div>
   </section>
 
+  <section class="section" id="origin">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="section-eyebrow">A Mac app, reimagined</p>
+        <h2 class="section-title">A familiar foundation, built for more.</h2>
+        <p class="section-lead">
+          We took the beautifully designed Transmission macOS UI, rebuilt it in SwiftUI, added iOS support, and connected it over RPC to Transmission, qBittorrent, and rTorrent.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section class="section section-subtle" id="servers">
     <div class="section-inner">
       <div class="section-heading">
