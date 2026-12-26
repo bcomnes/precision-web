@@ -72,6 +72,9 @@ test('builds all expected pages with mine.css theme, system color-scheme, and ad
   const home = await build.readOutput('index.html')
   assert.match(home, /<title>Precision<\/title>/, 'Homepage title should be Precision')
   assert.match(home, /rebuilt it in SwiftUI, added iOS support, and connected it over RPC/, 'Homepage should explain Precision’s origin')
+  assert.match(home, /Bulk Torrent Add/, 'Homepage should highlight bulk torrent adding')
+  assert.match(home, /remembered top-level folders/, 'Homepage should highlight remembered download folders')
+  assert.match(home, /last download location used for each tracker/, 'Homepage should highlight tracker-aware destinations')
   assert.match(home, /<source[^>]*srcset="\/img\/icon-dark\.webp"[^>]*media="\(prefers-color-scheme: dark\)"/, 'homepage missing detailed dark icon <source>')
   const h1Matches = home.match(/<h1\b/g) ?? []
   assert.equal(h1Matches.length, 1, 'Homepage should have exactly one <h1>')

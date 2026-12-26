@@ -108,6 +108,21 @@ interface FeatureItem {
 
 const features: FeatureItem[] = [
   {
+    icon: 'download',
+    title: 'Bulk Torrent Add',
+    body: 'Add several torrent files or magnet links in one pass, review their details, and send them to the server together.',
+  },
+  {
+    icon: 'folder',
+    title: 'Quick Download Organization',
+    body: 'Choose a destination as you add transfers, with remembered top-level folders ready for the next download.',
+  },
+  {
+    icon: 'filter',
+    title: 'Tracker-Aware Destinations',
+    body: 'Precision remembers the last download location used for each tracker, so repeat additions are already pointed to the right folder.',
+  },
+  {
     icon: 'cloud',
     title: 'Keychain & iCloud Sync',
     body: 'Credentials live in Apple Keychain and stay bound to their endpoint. Sync server profiles privately across your Apple devices via iCloud Keychain.',
