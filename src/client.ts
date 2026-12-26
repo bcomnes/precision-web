@@ -2,6 +2,10 @@ import { initPhotoLightbox } from './lightbox.ts'
 import { initPiecesDemo } from './pieces-demo.ts'
 
 const tabPanelAnimations = new WeakMap<HTMLElement, Animation>()
+const tabPanelEasing = CSS.supports('-webkit-backdrop-filter', 'blur(1px)') &&
+  CSS.supports('animation-timing-function', 'linear(0, 1)')
+  ? 'linear(0, 0.27 6.5%, 0.49 13%, 0.66 21%, 0.78 29%, 0.88 40%, 0.94 51%, 0.97 64%, 0.99 77%, 1)'
+  : 'cubic-bezier(0.22, 1, 0.36, 1)'
 
 function updateTabPanels (panels: HTMLElement[], update: () => void, animate: boolean): void {
   if (!animate) {
@@ -29,7 +33,7 @@ function updateTabPanels (panels: HTMLElement[], update: () => void, animate: bo
     const animation = panel.animate([
       { opacity: 1, transform: 'translateY(0)' },
       { opacity: 0, transform: 'translateY(-5px)' },
-    ], { duration: 180, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' })
+    ], { duration: 180, easing: tabPanelEasing, fill: 'forwards' })
     tabPanelAnimations.set(panel, animation)
     animation.onfinish = () => {
       if (tabPanelAnimations.get(panel) !== animation) return
@@ -42,7 +46,7 @@ function updateTabPanels (panels: HTMLElement[], update: () => void, animate: bo
     const animation = panel.animate([
       { opacity: 0, transform: 'translateY(5px)' },
       { opacity: 1, transform: 'translateY(0)' },
-    ], { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' })
+    ], { duration: 240, easing: tabPanelEasing })
     tabPanelAnimations.set(panel, animation)
     animation.onfinish = () => {
       if (tabPanelAnimations.get(panel) === animation) tabPanelAnimations.delete(panel)

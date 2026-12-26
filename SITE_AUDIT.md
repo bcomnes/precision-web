@@ -14,7 +14,7 @@ Each source path below was reviewed for actionable issues.
 - [x] `src/blog/page.ts` — Reviewed; no actionable issue found.
 - [x] `src/blog/rss.svg` — Reviewed; no actionable issue found.
 - [x] `src/blog/style.css` — Reviewed; no actionable issue found.
-- [x] `src/client.ts` — Server and inspector tab changes transition smoothly, including an opacity and position Web Animations fallback when View Transitions are unavailable.
+- [x] `src/client.ts` — Server and inspector tab changes transition smoothly, including an opacity and position Web Animations fallback when View Transitions are unavailable; WebKit uses a sampled `linear()` easing to avoid Safari 27.3’s scroll-time animation freeze.
 - [x] `src/components/feed-links.ts` — Reviewed; no actionable issue found.
 - [x] `src/components/footer.ts` — Footer description now says “native torrent remote app” and names macOS, iPhone, and iPad.
 - [x] `src/components/header.ts` — Header desktop and mobile CTA now point to the internal App Store placeholder route.
@@ -112,7 +112,7 @@ Each source path below was reviewed for actionable issues.
 - [x] `src/privacy/page.md` — Reviewed; no actionable issue found.
 - [x] `src/releases/page.md` — Reviewed; no actionable issue found.
 - [x] `src/site.webmanifest` — Updated the rounded transparent 512px icon to use the `any` purpose so browsers preserve its alpha corners.
-- [x] `src/style.css` — Tab panels use smooth view transitions with reduced-motion support, overflowing tab bars hide their scrollbars while remaining scrollable, inspector images are constrained to their 2× CSS widths, and scroll reveals use a longer eased transition with less travel.
+- [x] `src/style.css` — Tab panels use smooth view transitions with reduced-motion support, overflowing tab bars hide their scrollbars while remaining scrollable, inspector images are constrained to their 2× CSS widths, and scroll reveals use a longer eased transition with less travel; WebKit uses a Safari scroll-safe easing workaround.
 - [x] `src/support/page.md` — Added the supported Apple OS and torrent server version requirements to the FAQ.
 - [x] `src/support/style.css` — Reviewed; no actionable issue found.
 - [x] `test.ts` — Build checks require intrinsic width and height on every image across the generated pages.
