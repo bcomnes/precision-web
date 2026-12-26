@@ -79,6 +79,10 @@ for (const scheme of ['light', 'dark']) {
       const hifiSrc = await hifiLogo.evaluate(el => el.currentSrc)
       expect(hifiSrc.endsWith(`/img/hifiwifi${suffix}`)).toBe(true)
 
+      const appStoreBadgeImg = page.locator('.hero .app-store-badge img')
+      const appStoreSrc = await appStoreBadgeImg.evaluate(el => el.currentSrc)
+      expect(appStoreSrc.endsWith(`/img/app-store-badge${suffix}`)).toBe(true)
+
       const tailscaleCallout = page.locator('.tailscale-callout')
       await expect(tailscaleCallout).toBeVisible()
       await expect(tailscaleCallout.locator('a[href="/guide/tailscale/"]')).toBeVisible()

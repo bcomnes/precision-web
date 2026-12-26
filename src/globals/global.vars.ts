@@ -22,6 +22,7 @@ export interface GlobalVars {
   siteName: string
   description: string
   ogImage: string
+  appStoreUrl: string
   githubUrl: string
   issuesUrl: string
   newIssueUrl: string
@@ -51,6 +52,8 @@ const globalVars: GlobalVars = {
   siteName: 'Precision',
   description: 'A native SwiftUI remote client for Transmission, qBittorrent, and rTorrent on macOS, iPhone, and iPad.',
   ogImage: '/img/macos-transfers-dark.webp',
+  // TODO: Set live App Store URL once published.
+  appStoreUrl: '',
   githubUrl,
   issuesUrl,
   newIssueUrl: `${issuesUrl}/new`,

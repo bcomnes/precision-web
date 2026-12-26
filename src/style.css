@@ -2,6 +2,7 @@
 
 /* Neutralize mine.css's prose link highlight on homepage chrome and buttons */
 .btn,
+.app-store-badge,
 .device-frame,
 .window-link,
 .cta-note a,
@@ -84,6 +85,36 @@
   border-color: var(--border-strong);
   transform: translateY(-1px);
   box-shadow: var(--shadow-xs);
+}
+
+.app-store-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  border-radius: 8px;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: transform 0.16s var(--ease), opacity 0.16s var(--ease);
+}
+
+.app-store-badge[href]:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.app-store-badge.is-placeholder {
+  cursor: default;
+}
+
+.app-store-badge-picture {
+  display: inline-block;
+  line-height: 0;
+}
+
+.app-store-badge-img {
+  height: 44px;
+  width: auto;
+  display: block;
 }
 
 /* PhotoSwipe lightbox (ported from Precision's frosted viewer style)

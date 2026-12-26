@@ -110,3 +110,31 @@ export function brandIcon (
     decorative: !alt,
   })
 }
+
+export function appStoreBadge (appStoreUrl: string): HtmlResult {
+  const picture = adaptivePicture({
+    light: '/img/app-store-badge-light.webp',
+    dark: '/img/app-store-badge-dark.webp',
+    width: 132,
+    height: 44,
+    alt: 'Download on the App Store',
+    className: 'app-store-badge-picture',
+    imgClassName: 'app-store-badge-img',
+  })
+
+  if (appStoreUrl) {
+    return html`<a
+      class="app-store-badge"
+      href="${appStoreUrl}"
+      rel="noopener noreferrer"
+      aria-label="Download Precision on the App Store"
+    >${picture}</a>`
+  }
+
+  return html`<a
+    class="app-store-badge is-placeholder"
+    aria-disabled="true"
+    aria-label="Download Precision on the App Store (coming soon)"
+    title="Coming soon to the App Store"
+  >${picture}</a>`
+}

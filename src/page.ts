@@ -2,7 +2,7 @@ import { html } from 'fragtml'
 import type { HtmlResult } from 'fragtml/types.js'
 import type { PageFunction } from '@domstack/static/types.js'
 import type { GlobalVars } from './globals/global.vars.ts'
-import { adaptivePicture, brandIcon, renderIcon } from './components/icons.ts'
+import { adaptivePicture, appStoreBadge, brandIcon, renderIcon } from './components/icons.ts'
 import type { IconName } from './components/icons.ts'
 
 interface ServerSpec {
@@ -176,7 +176,8 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
         A fast, focused SwiftUI client for Transmission, qBittorrent, and rTorrent across Mac, iPhone, and iPad.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="${vars.githubUrl}" rel="noopener noreferrer">
+        ${appStoreBadge(vars.appStoreUrl)}
+        <a class="btn btn-secondary" href="${vars.githubUrl}" rel="noopener noreferrer">
           ${renderIcon('github')}
           <span>View on GitHub</span>
         </a>
@@ -186,7 +187,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
         </a>
       </div>
       <p class="hero-meta">
-        A HifiWi.fi product · Source-available · Zero telemetry
+        ${vars.appStoreUrl ? '' : 'App Store coming soon · '}A HifiWi.fi product · Source-available · Zero telemetry
       </p>
 
       <div class="client-callouts" aria-label="Supported torrent clients">
@@ -612,16 +613,17 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
         Requires a running Transmission, qBittorrent 5.2+, or rTorrent 0.16.0+ server and macOS 14+ or iOS/iPadOS 17+.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-accent" href="${vars.githubUrl}" rel="noopener noreferrer">
+        ${appStoreBadge(vars.appStoreUrl)}
+        <a class="btn btn-secondary" href="${vars.githubUrl}" rel="noopener noreferrer">
           ${renderIcon('github')}
-          <span>Get Precision on GitHub</span>
+          <span>View on GitHub</span>
         </a>
         <a class="btn btn-secondary" href="/guide/">
           <span>Read the Setup Guide</span>
         </a>
       </div>
       <p class="cta-note">
-        A <a href="${vars.makerUrl}" rel="noopener noreferrer">${vars.maker}</a> product · Source-available · <a href="/license/">${vars.licenseName}</a>
+        ${vars.appStoreUrl ? '' : 'App Store coming soon · '}A <a href="${vars.makerUrl}" rel="noopener noreferrer">${vars.maker}</a> product · Source-available · <a href="/license/">${vars.licenseName}</a>
       </p>
     </div>
   </section>

@@ -117,9 +117,9 @@ test('builds all expected pages with mine.css theme, system color-scheme, and ad
     assert.ok(home.includes(`href="${href}"`), `Footer missing link to ${href}`)
   }
 
-  for (const asset of ['/img/hifiwifi-light.webp', '/img/hifiwifi-dark.webp']) {
-    assert.ok(home.includes(asset), `Homepage missing HifiWi.fi logo ${asset}`)
-    assert.ok(await resolveBuiltAsset(build.dest, asset), `Built output missing HifiWi.fi logo ${asset}`)
+  for (const asset of ['/img/hifiwifi-light.webp', '/img/hifiwifi-dark.webp', '/img/app-store-badge-light.webp', '/img/app-store-badge-dark.webp']) {
+    assert.ok(home.includes(asset), `Homepage missing brand asset ${asset}`)
+    assert.ok(await resolveBuiltAsset(build.dest, asset), `Built output missing brand asset ${asset}`)
   }
 
   assert.match(home, /Tailscale/, 'Homepage missing Tailscale callout')
