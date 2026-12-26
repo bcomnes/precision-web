@@ -202,6 +202,17 @@ test('builds all expected pages with mine.css theme, system color-scheme, and ad
   assert.ok(homeStyles.some(href => /^\.?\/style-[^/]+\.css$/.test(href)), `Homepage missing page style CSS: ${homeStyles}`)
   assert.ok(!homeStyles.some(href => href.includes('doc.layout') || href.includes('guide.layout')), `Homepage should not load doc/guide layout CSS: ${homeStyles}`)
 
+  assert.ok(home.includes('class="domstack-wordmark"'), 'Homepage footer missing domstack-wordmark class')
+  const rootLayoutCssHref = homeStyles.find(href => /^\/layouts\/root\.layout-[^/]+\.css$/.test(href))!
+  const rootLayoutCss = await build.readOutput(rootLayoutCssHref.replace(/^\/+/, ''))
+  assert.match(rootLayoutCss, /DSWeiss-Gotisch/, 'Root layout CSS missing DSWeiss-Gotisch font-face')
+  const fontUrlMatch = rootLayoutCss.match(/url\(["']?([^"')]*\.ttf)["']?\)/)
+  assert.ok(fontUrlMatch, 'Root layout CSS missing bundled .ttf font URL')
+  const resolvedFontUrl = fontUrlMatch[1]!.startsWith('/')
+    ? fontUrlMatch[1]!
+    : resolve('/layouts', fontUrlMatch[1]!)
+  assert.ok(await resolveBuiltAsset(build.dest, resolvedFontUrl), `Missing bundled font asset: ${fontUrlMatch[1]}`)
+
   const privacyStyles = getStyles(privacy)
   assert.ok(privacyStyles.some(href => /^\/globals\/global-[^/]+\.css$/.test(href)), `Doc page missing global CSS: ${privacyStyles}`)
   assert.ok(privacyStyles.some(href => /^\/layouts\/root\.layout-[^/]+\.css$/.test(href)), `Doc page missing root layout CSS: ${privacyStyles}`)

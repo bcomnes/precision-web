@@ -68,7 +68,7 @@ export function siteFooter ({
             © ${year} <a href="${makerUrl}" rel="noopener noreferrer">${maker}</a> · Source-available under the <a href="/license/">${licenseName}</a>
           </p>
           <p class="footer-colophon">
-            Built with <a href="${domstackUrl}" rel="noopener noreferrer">domstack</a>
+            Built with <a class="domstack-wordmark" href="${domstackUrl}" rel="noopener noreferrer">domstack</a>
           </p>
         </div>
       </div>

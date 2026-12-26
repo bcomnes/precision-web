@@ -22,7 +22,7 @@ Source code, issue tracking, and contribution guidelines live on [GitHub]({{ var
 
 ## Colophon
 
-- **Framework:** [DOMStack]({{ vars.domstackUrl }}) static site generator.
+- **Framework:** <a class="domstack-wordmark" href="{{ vars.domstackUrl }}">domstack</a> static site generator.
 - **Base CSS:** [mine.css]({{ vars.mineCssUrl }}), extended with an adaptive Light and Dark Precision palette driven purely by `prefers-color-scheme`.
 - **Typography:** system UI and monospace stacks tailored for Apple platforms.
 - **Screenshots:** unretouched captures from macOS, iPad, and iPhone connected to loopback Go demo servers using synthetic transfer data.

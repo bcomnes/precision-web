@@ -1,3 +1,9 @@
+@font-face {
+  font-family: 'DSWeiss-Gotisch';
+  src: url('../fonts/ds-weiss-gotisch/DSWeiss-Gotisch.ttf') format('truetype');
+  font-display: swap;
+}
+
 /* Neutralize mine.css's prose link highlight on root chrome */
 .header-cta,
 .site-brand,
@@ -426,6 +432,13 @@
 .footer-bottom a:hover {
   color: var(--text);
   border-color: var(--text);
+}
+
+.domstack-wordmark {
+  font-family: 'DSWeiss-Gotisch', serif;
+  font-size: 1.35em;
+  line-height: 1;
+  letter-spacing: 0.01em;
 }
 
 @media (max-width: 820px) {
