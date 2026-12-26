@@ -778,6 +778,100 @@ html.js-reveal [data-reveal].is-settled {
   flex-shrink: 0;
 }
 
+.inspector-gallery {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+
+.inspector-platform-tabs,
+.inspector-section-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-inset);
+  box-shadow: var(--shadow-xs);
+}
+
+.inspector-platform-tabs button,
+.inspector-section-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.inspector-platform-tabs button[aria-selected='true'],
+.inspector-section-tabs button[aria-selected='true'] {
+  color: var(--text);
+  background: var(--layer-background);
+  box-shadow: var(--shadow-sm);
+}
+
+.inspector-image-panel {
+  width: 100%;
+  min-height: 300px;
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-md);
+}
+
+.inspector-image-item {
+  margin: 0 auto;
+  max-width: 1120px;
+}
+
+.inspector-image-item[hidden] {
+  display: none;
+}
+
+.inspector-image-item img {
+  display: block;
+  width: 100%;
+  max-height: 700px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--surface-inset);
+}
+
+.inspector-image-item figcaption {
+  padding-top: 10px;
+  color: var(--ink-secondary);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .inspector-section-tabs {
+    justify-content: flex-start;
+    width: 100%;
+    border-radius: 14px;
+  }
+
+  .inspector-section-tabs button {
+    flex: 0 0 auto;
+    padding-inline: 10px;
+  }
+}
+
 .server-header-text {
   display: flex;
   flex-direction: column;

@@ -105,6 +105,67 @@ function initServerTabs (): void {
   document.fonts?.ready.then(resyncIndicator)
 }
 
+function initInspectorGallery (): void {
+  const gallery = document.querySelector<HTMLElement>('[data-inspector-gallery]')
+  if (!gallery) return
+
+  const platformTabs = [...gallery.querySelectorAll<HTMLButtonElement>('[data-inspector-platform]')]
+  const sectionTabs = [...gallery.querySelectorAll<HTMLButtonElement>('[data-inspector-tab]')]
+  const activate = (platform: 'desktop' | 'ios', section: string, focus?: HTMLButtonElement): void => {
+    for (const tab of platformTabs) {
+      const selected = tab.dataset.inspectorPlatform === platform
+      tab.setAttribute('aria-selected', String(selected))
+      tab.tabIndex = selected ? 0 : -1
+    }
+    for (const tab of sectionTabs) {
+      const selected = tab.dataset.inspectorTab === section
+      tab.setAttribute('aria-selected', String(selected))
+      tab.tabIndex = selected ? 0 : -1
+    }
+    for (const panel of gallery.querySelectorAll<HTMLElement>('[data-inspector-panel], [data-inspector-mobile-panel]')) {
+      panel.hidden = panel.dataset.inspectorPanel !== section && panel.dataset.inspectorMobilePanel !== section
+        || platform === 'desktop' && panel.hasAttribute('data-inspector-mobile-panel')
+        || platform === 'ios' && panel.hasAttribute('data-inspector-panel')
+    }
+    const devicePanel = gallery.querySelector<HTMLElement>('#inspector-platform-panel')
+    devicePanel?.setAttribute('aria-labelledby', platform === 'desktop' ? 'inspector-platform-desktop' : 'inspector-platform-ios')
+    focus?.focus()
+  }
+
+  for (const [index, tab] of platformTabs.entries()) {
+    tab.addEventListener('click', () => activate(tab.dataset.inspectorPlatform as 'desktop' | 'ios', sectionTabs.find(item => item.getAttribute('aria-selected') === 'true')?.dataset.inspectorTab ?? 'general'))
+    tab.addEventListener('keydown', event => {
+      let next: number | undefined
+      if (event.key === 'ArrowRight') next = (index + 1) % platformTabs.length
+      if (event.key === 'ArrowLeft') next = (index - 1 + platformTabs.length) % platformTabs.length
+      if (event.key === 'Home') next = 0
+      if (event.key === 'End') next = platformTabs.length - 1
+      if (next === undefined) return
+      event.preventDefault()
+      const platform = platformTabs[next].dataset.inspectorPlatform as 'desktop' | 'ios'
+      const section = sectionTabs.find(item => item.getAttribute('aria-selected') === 'true')?.dataset.inspectorTab ?? 'general'
+      activate(platform, section, platformTabs[next])
+    })
+  }
+  for (const [index, tab] of sectionTabs.entries()) {
+    tab.addEventListener('click', () => activate(platformTabs.find(item => item.getAttribute('aria-selected') === 'true')?.dataset.inspectorPlatform as 'desktop' | 'ios' ?? 'desktop', tab.dataset.inspectorTab ?? 'general'))
+    tab.addEventListener('keydown', event => {
+      let next: number | undefined
+      if (event.key === 'ArrowRight') next = (index + 1) % sectionTabs.length
+      if (event.key === 'ArrowLeft') next = (index - 1 + sectionTabs.length) % sectionTabs.length
+      if (event.key === 'Home') next = 0
+      if (event.key === 'End') next = sectionTabs.length - 1
+      if (next === undefined) return
+      event.preventDefault()
+      const platform = platformTabs.find(item => item.getAttribute('aria-selected') === 'true')?.dataset.inspectorPlatform as 'desktop' | 'ios' ?? 'desktop'
+      activate(platform, sectionTabs[next].dataset.inspectorTab ?? 'general', sectionTabs[next])
+    })
+  }
+  const initialPlatform = platformTabs.find(tab => tab.getAttribute('aria-selected') === 'true')?.dataset.inspectorPlatform as 'desktop' | 'ios' ?? 'desktop'
+  const initialSection = sectionTabs.find(tab => tab.getAttribute('aria-selected') === 'true')?.dataset.inspectorTab ?? 'general'
+  activate(initialPlatform, initialSection)
+}
+
 function initScrollReveal (): void {
   const items = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))
   if (items.length === 0) return
@@ -145,6 +206,7 @@ function initScrollReveal (): void {
 }
 
 initServerTabs()
+initInspectorGallery()
 initPiecesDemo()
 initPhotoLightbox({ gallery: '#main', followSlide: true })
 initScrollReveal()

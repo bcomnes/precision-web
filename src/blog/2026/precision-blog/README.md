@@ -11,10 +11,10 @@ tags:
   - Precision
   - development
 ogType: article
-ogImage: "/img/macos-transfers-dark.webp"
-ogImageAlt: "Precision on macOS connected to a torrent server"
-ogImageWidth: 1800
-ogImageHeight: 1150
+ogImage: "/img/precision-social-card.webp"
+ogImageAlt: "Precision logo beside the Precision name and “A native RPC client app” tagline on a dark background"
+ogImageWidth: 1734
+ogImageHeight: 907
 ---
 
 This is the Precision blog. I’ll use it for development notes, release context, and updates that need more room than the changelog.

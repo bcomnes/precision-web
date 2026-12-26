@@ -37,6 +37,7 @@ export function siteHeader ({
             return html`<a
               class="site-nav-link"
               href="${link.href}"
+              ${link.href.includes('#') ? html`data-nav-section="${link.href.slice(link.href.indexOf('#') + 1)}"` : null}
               ${current ? html`aria-current="page"` : null}
             >${link.label}</a>`
           })}
@@ -69,6 +70,7 @@ export function siteHeader ({
             return html`<a
               class="mobile-nav-link"
               href="${link.href}"
+              ${link.href.includes('#') ? html`data-nav-section="${link.href.slice(link.href.indexOf('#') + 1)}"` : null}
               ${current ? html`aria-current="page"` : null}
             >${link.label}</a>`
           })}

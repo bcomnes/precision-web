@@ -100,6 +100,15 @@ const servers: ServerSpec[] = [
   },
 ]
 
+const inspectorSections = [
+  { id: 'general', label: 'General Info', icon: 'ⓘ', desktopHeight: 778 },
+  { id: 'activity', label: 'Statistics', icon: '▥', desktopHeight: 1026 },
+  { id: 'trackers', label: 'Trackers', icon: '⌁', desktopHeight: 1008 },
+  { id: 'peers', label: 'Peers', icon: '♙', desktopHeight: 1008 },
+  { id: 'files', label: 'Files', icon: '▤', desktopHeight: 1008 },
+  { id: 'options', label: 'Options', icon: '⚙', desktopHeight: 764 },
+]
+
 interface FeatureItem {
   icon: IconName
   title: string
@@ -405,6 +414,43 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
           </a>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <section class="section inspector-showcase" id="inspector">
+    <div class="section-inner">
+      <div class="section-heading" data-reveal>
+        <p class="section-eyebrow">Transfer Inspector</p>
+        <h2 class="section-title">The details are one tap away.</h2>
+        <p class="section-lead">Switch between transfer details, activity, trackers, peers, files, and options. These captures use synthetic demo data.</p>
+      </div>
+      <div class="inspector-gallery" data-inspector-gallery data-reveal>
+        <div class="inspector-platform-tabs" role="tablist" aria-label="Inspector device">
+          <button type="button" role="tab" id="inspector-platform-desktop" aria-controls="inspector-platform-panel" aria-selected="true" data-inspector-platform="desktop">Desktop</button>
+          <button type="button" role="tab" id="inspector-platform-ios" aria-controls="inspector-platform-panel" aria-selected="false" data-inspector-platform="ios" tabindex="-1">iPhone</button>
+        </div>
+        <div class="inspector-section-tabs" role="tablist" aria-label="Inspector section">
+          ${inspectorSections.map((item, idx) => html`
+            <button type="button" role="tab" id="inspector-tab-${item.id}" aria-controls="inspector-panel-${item.id}" aria-selected="${idx === 0 ? 'true' : 'false'}" tabindex="${idx === 0 ? '0' : '-1'}" data-inspector-tab="${item.id}">
+              <span aria-hidden="true">${item.icon}</span><span>${item.label}</span>
+            </button>
+          `)}
+        </div>
+        <div id="inspector-platform-panel" class="inspector-image-panel" role="tabpanel" aria-labelledby="inspector-platform-desktop">
+          ${inspectorSections.map((item, idx) => html`
+            <figure class="inspector-image-item" id="inspector-panel-${item.id}" role="tabpanel" aria-labelledby="inspector-tab-${item.id}" data-inspector-panel="${item.id}" ${idx === 0 ? null : html`hidden`}>
+              <img src="/img/inspector/${item.id}-desktop.png" width="774" height="${item.desktopHeight}" alt="Precision desktop ${item.label} inspector with synthetic Transmission demo data" loading="lazy" />
+              <figcaption>macOS · ${item.label}</figcaption>
+            </figure>
+          `)}
+          ${inspectorSections.map(item => html`
+            <figure class="inspector-image-item" role="tabpanel" aria-labelledby="inspector-tab-${item.id}" data-inspector-mobile-panel="${item.id}" hidden>
+              <img src="/img/inspector/${item.id}-ios.png" width="1206" height="2622" alt="Precision iPhone ${item.label} inspector with synthetic Transmission demo data" loading="lazy" />
+              <figcaption>iPhone · ${item.label}</figcaption>
+            </figure>
+          `)}
+        </div>
+      </div>
     </div>
   </section>
 
