@@ -20,6 +20,14 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Safari 27.3 can freeze accelerated transitions while scrolling.
+   Stable Safari keeps this sampled linear() curve on the main thread. */
+@supports (-webkit-backdrop-filter: blur(1px)) and (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease: linear(0, 0.27 6.5%, 0.49 13%, 0.66 21%, 0.78 29%, 0.88 40%, 0.94 51%, 0.97 64%, 0.99 77%, 1);
+  }
+}
+
 /* Base layout refinements over mine.css
 --------------------------------------------------------------------------- */
 

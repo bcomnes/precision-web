@@ -129,6 +129,17 @@ for (const scheme of ['light', 'dark']) {
 
 test('server switcher supports clicks and keyboard navigation', async ({ page }) => {
   await page.goto('/')
+  await page.evaluate(() => {
+    window.serverViewTransitionCalls = 0
+    Object.defineProperty(document, 'startViewTransition', {
+      configurable: true,
+      value: callback => {
+        window.serverViewTransitionCalls++
+        callback()
+        return { finished: Promise.resolve() }
+      },
+    })
+  })
   const transmissionTab = page.getByRole('tab', { name: 'Transmission' })
   const qbTab = page.getByRole('tab', { name: 'qBittorrent' })
   const rtorrentTab = page.getByRole('tab', { name: 'rTorrent' })
@@ -143,6 +154,10 @@ test('server switcher supports clicks and keyboard navigation', async ({ page })
   await qbTab.click()
   await expect(qbTab).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#panel-qbittorrent')).toBeVisible()
+  const tabAnimations = await page.locator('#panel-qbittorrent').evaluate(element => element.getAnimations().flatMap(animation => animation.effect?.getKeyframes() ?? []))
+  expect(JSON.stringify(tabAnimations)).toContain('translateY(5px)')
+  expect(JSON.stringify(tabAnimations)).not.toContain('scale(')
+  expect(await page.evaluate(() => window.serverViewTransitionCalls)).toBe(0)
   await expect(page.locator('#panel-transmission')).toBeHidden()
   await expect(indicator).toHaveClass(/is-animated/)
   const qbTransform = await indicator.evaluate(el => el.style.transform)
@@ -196,6 +211,40 @@ test('overflowing tab bars hide scrollbars and remain horizontally scrollable', 
       expect(await tabBar.evaluate(element => element.scrollLeft)).toBeGreaterThan(0)
     }
   }
+})
+
+test('inspector tabs crossfade without zoom and preload their screenshots', async ({ page }) => {
+  const loadedScreenshots = new Set()
+  page.on('requestfinished', request => {
+    const url = new URL(request.url())
+    if (url.pathname.startsWith('/img/inspector/')) loadedScreenshots.add(url.pathname)
+  })
+
+  await page.goto('/')
+  await page.locator('[data-inspector-gallery]').scrollIntoViewIfNeeded()
+  await expect.poll(() => loadedScreenshots.size).toBe(12)
+
+  await page.evaluate(() => {
+    window.inspectorViewTransitionCalls = 0
+    Object.defineProperty(document, 'startViewTransition', {
+      configurable: true,
+      value: callback => {
+        window.inspectorViewTransitionCalls++
+        callback()
+        return { finished: Promise.resolve() }
+      },
+    })
+  })
+
+  await page.getByRole('tab', { name: 'Files' }).click()
+  const nextPanel = page.locator('#inspector-panel-files')
+  const previousPanel = page.locator('#inspector-panel-general')
+  await expect(nextPanel).toBeVisible()
+  const animations = await nextPanel.evaluate(element => element.getAnimations().flatMap(animation => animation.effect?.getKeyframes() ?? []))
+  expect(JSON.stringify(animations)).toContain('translateY(5px)')
+  expect(JSON.stringify(animations)).not.toContain('scale(')
+  expect(await page.evaluate(() => window.inspectorViewTransitionCalls)).toBe(0)
+  await expect(previousPanel).toBeHidden()
 })
 
 test('PhotoSwipe lightbox animates between slides, follows active slide into view, reveals hidden tabs, and restores focus', async ({ page }) => {

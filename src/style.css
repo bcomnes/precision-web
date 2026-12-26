@@ -303,18 +303,6 @@ html.js-reveal [data-reveal].is-settled {
   }
 }
 
-/* Safari 27.3 can freeze accelerated transform/opacity animations during scroll.
-   Stable Safari keeps this linear() curve on the main thread, where it continues moving. */
-@supports (-webkit-backdrop-filter: blur(1px)) and (animation-timing-function: linear(0, 1)) {
-  :root {
-    --webkit-scroll-safe-ease: linear(0, 0.27 6.5%, 0.49 13%, 0.66 21%, 0.78 29%, 0.88 40%, 0.94 51%, 0.97 64%, 0.99 77%, 1);
-  }
-
-  html.js-reveal [data-reveal] {
-    transition-timing-function: var(--webkit-scroll-safe-ease);
-  }
-}
-
 /* Hero
 --------------------------------------------------------------------------- */
 
@@ -709,12 +697,6 @@ html.js-reveal [data-reveal].is-settled {
   transition: transform 0.28s var(--ease), width 0.28s var(--ease);
 }
 
-@supports (-webkit-backdrop-filter: blur(1px)) and (animation-timing-function: linear(0, 1)) {
-  .server-tab-indicator.is-animated {
-    transition-timing-function: var(--webkit-scroll-safe-ease);
-  }
-}
-
 .server-tab {
   position: relative;
   z-index: 1;
@@ -776,7 +758,6 @@ html.js-reveal [data-reveal].is-settled {
 
 .server-panel {
   grid-area: 1 / 1;
-  view-transition-name: server-panel;
   width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr);
@@ -877,50 +858,12 @@ html.js-reveal [data-reveal].is-settled {
 
 .inspector-image-item {
   grid-area: 1 / 1;
-  view-transition-name: inspector-panel;
   margin: 0 auto;
   max-width: 603px;
 }
 
 .inspector-image-item[data-inspector-panel] {
   max-width: 387px;
-}
-
-::view-transition-old(server-panel),
-::view-transition-old(inspector-panel) {
-  animation: tab-panel-out 180ms var(--ease) both;
-}
-
-::view-transition-new(server-panel),
-::view-transition-new(inspector-panel) {
-  animation: tab-panel-in 240ms var(--ease) both;
-}
-
-@supports (-webkit-backdrop-filter: blur(1px)) and (animation-timing-function: linear(0, 1)) {
-  ::view-transition-old(server-panel),
-  ::view-transition-old(inspector-panel),
-  ::view-transition-new(server-panel),
-  ::view-transition-new(inspector-panel) {
-    animation-timing-function: var(--webkit-scroll-safe-ease);
-  }
-}
-
-@keyframes tab-panel-out {
-  to { opacity: 0; transform: translateY(-5px); }
-}
-
-@keyframes tab-panel-in {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(server-panel),
-  ::view-transition-new(server-panel),
-  ::view-transition-old(inspector-panel),
-  ::view-transition-new(inspector-panel) {
-    animation: none;
-  }
 }
 
 .inspector-image-item[hidden] {

@@ -18,11 +18,6 @@ function updateTabPanels (panels: HTMLElement[], update: () => void, animate: bo
     tabPanelAnimations.delete(panel)
   }
 
-  if (typeof document.startViewTransition === 'function') {
-    document.startViewTransition(update)
-    return
-  }
-
   const previous = panels.filter(panel => !panel.hidden)
   update()
   const active = panels.filter(panel => !panel.hidden)
@@ -52,6 +47,41 @@ function updateTabPanels (panels: HTMLElement[], update: () => void, animate: bo
       if (tabPanelAnimations.get(panel) === animation) tabPanelAnimations.delete(panel)
     }
   }
+}
+
+function preloadInspectorImages (gallery: HTMLElement): void {
+  const connection = navigator as Navigator & { connection?: { saveData?: boolean } }
+  if (connection.connection?.saveData) return
+  const pending = new Set<HTMLImageElement>()
+
+  const preload = (): void => {
+    for (const image of gallery.querySelectorAll<HTMLImageElement>('img')) {
+      const sources = [...image.parentElement?.querySelectorAll<HTMLSourceElement>('source') ?? []]
+      const selectedSource = sources.find(source => !source.media || window.matchMedia(source.media).matches)
+      const request = new Image()
+      request.decoding = 'async'
+      request.fetchPriority = 'low'
+      request.sizes = image.sizes
+      const srcset = selectedSource?.srcset || image.srcset
+      pending.add(request)
+      request.onload = () => pending.delete(request)
+      request.onerror = () => pending.delete(request)
+      if (srcset) request.srcset = srcset
+      else request.src = image.src
+    }
+  }
+
+  if (typeof IntersectionObserver === 'undefined') {
+    window.setTimeout(preload, 1200)
+    return
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return
+    observer.disconnect()
+    preload()
+  }, { rootMargin: '600px 0px' })
+  observer.observe(gallery)
 }
 
 function initServerTabs (): void {
@@ -163,6 +193,7 @@ function initServerTabs (): void {
 function initInspectorGallery (): void {
   const gallery = document.querySelector<HTMLElement>('[data-inspector-gallery]')
   if (!gallery) return
+  preloadInspectorImages(gallery)
 
   const platformTabs = [...gallery.querySelectorAll<HTMLButtonElement>('[data-inspector-platform]')]
   const sectionTabs = [...gallery.querySelectorAll<HTMLButtonElement>('[data-inspector-tab]')]
