@@ -117,7 +117,7 @@ test('builds all expected pages with mine.css theme, system color-scheme, and ad
     assert.ok(await resolveBuiltAsset(build.dest, logo), `Built output missing client logo ${logo}`)
   }
 
-  for (const href of ['/guide/', '/support/', '/releases/', '/privacy/', '/license/', '/about/', 'https://hifiwi.fi', 'https://domstack.net']) {
+  for (const href of ['/guide/', '/support/', '/releases/', '/privacy/', '/license/', '/about/', 'https://github.com/bcomnes/precision/releases/latest', 'https://hifiwi.fi', 'https://domstack.net']) {
     assert.ok(home.includes(`href="${href}"`), `Footer missing link to ${href}`)
   }
 

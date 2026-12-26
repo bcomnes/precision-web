@@ -47,6 +47,7 @@ export interface GlobalVars {
 
 const githubUrl = 'https://github.com/bcomnes/precision'
 const issuesUrl = `${githubUrl}/issues`
+const latestReleaseUrl = `${githubUrl}/releases/latest`
 
 const globalVars: GlobalVars = {
   siteName: 'Precision',
@@ -125,6 +126,7 @@ const globalVars: GlobalVars = {
       links: [
         { label: 'Setup Guide', href: '/guide/' },
         { label: 'Support & FAQ', href: '/support/' },
+        { label: 'Latest Release', href: latestReleaseUrl, external: true },
         { label: 'GitHub', href: githubUrl, external: true },
         { label: 'Report an Issue', href: issuesUrl, external: true },
       ],
