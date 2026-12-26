@@ -72,8 +72,7 @@ export default function rootLayout ({
         <link rel="apple-touch-icon" sizes="180x180" href="${prefixAsset('/img/apple-touch-icon.png', basePath)}" />
         <link rel="manifest" href="${prefixAsset('/site.webmanifest', basePath)}" />
         <link rel="alternate" type="application/feed+json" title="${siteName} JSON Feed" href="${prefixAsset('/feed.json', basePath)}" />
-        <link rel="alternate" type="application/rss+xml" title="${siteName} RSS Feed" href="${prefixAsset('/feed.rss', basePath)}" />
-        <link rel="alternate" type="application/atom+xml" title="${siteName} Atom Feed" href="${prefixAsset('/feed.atom', basePath)}" />
+        <link rel="alternate" type="application/atom+xml" title="${siteName} RSS Feed" href="${prefixAsset('/feed.atom', basePath)}" />
 
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="${siteName}" />

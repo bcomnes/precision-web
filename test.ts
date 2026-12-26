@@ -95,14 +95,14 @@ test('builds all expected pages with mine.css theme, system color-scheme, and ad
   const manifest = JSON.parse(await build.readOutput('site.webmanifest')) as { icons: Array<{ src: string }> }
   assert.equal(manifest.icons.length, 2, 'Manifest should include standard and maskable home screen icons')
   for (const icon of manifest.icons) assert.ok(await resolveBuiltAsset(build.dest, icon.src), `Manifest icon does not exist: ${icon.src}`)
-  for (const feed of ['feed.json', 'feed.rss', 'feed.atom']) {
+  for (const feed of ['feed.json', 'feed.atom']) {
     const feedContent = await build.readOutput(feed)
     assert.ok(feedContent.length > 0, `${feed} should be generated`)
   }
   const jsonFeed = JSON.parse(await build.readOutput('feed.json')) as { items: Array<{ title: string }> }
   assert.equal(jsonFeed.items[0]?.title, 'Precision now has a blog', 'JSON Feed should include the blog post')
-  assert.match(await build.readOutput('feed.rss'), /<rss version="2\.0">/, 'RSS feed should be RSS 2.0')
   assert.match(await build.readOutput('feed.atom'), /<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom">/, 'Atom feed should use the Atom namespace')
+  assert.equal(await fileExists(resolve(build.dest, 'feed.rss')), false, 'Should not generate a separate RSS feed')
 
   // Every <img> rendered on the homepage must be a -light.webp inside a <picture> paired with a -dark.webp <source>.
   const imgTags = [...home.matchAll(/<img\b[^>]*>/g)].map(match => match[0])

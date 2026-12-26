@@ -12,6 +12,6 @@ Precision is a native client for Transmission, qBittorrent, and rTorrent. It con
 
 The site is built with [domstack](https://domstack.net), and posts are written as Markdown files alongside their page metadata.
 
-You can subscribe to new posts with [RSS](/feed.rss), [JSON Feed](/feed.json), or [Atom](/feed.atom).
+You can subscribe to new posts with [RSS](/feed.atom) or [JSON Feed](/feed.json).
 
 Precision is a [HifiWi.fi](https://hifiwi.fi) project, alongside [Breadcrum.net](https://breadcrum.net), a multimedia bookmarking project.
