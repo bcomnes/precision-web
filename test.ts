@@ -10,6 +10,7 @@ const expectedPages = [
   'guide/transmission/index.html',
   'guide/qbittorrent/index.html',
   'guide/rtorrent/index.html',
+  'guide/self-hosting/index.html',
   'guide/tailscale/index.html',
   'support/index.html',
   'releases/index.html',
@@ -121,8 +122,10 @@ test('builds all expected pages with mine.css theme, system color-scheme, and ad
   }
 
   const pictureBlocks = [...home.matchAll(/<picture\b[^>]*>([\s\S]*?)<\/picture>/g)].map(match => match[1]!)
-  assert.equal(pictureBlocks.length, adaptiveTags.length, 'Every adaptive homepage image must live inside a <picture> element')
-  for (const block of pictureBlocks) {
+  assert.equal(pictureBlocks.length, imgTags.length, 'Every homepage image must live inside a <picture> element')
+  const adaptivePictureBlocks = pictureBlocks.filter(block => !block.includes('src="/img/inspector/'))
+  assert.equal(adaptivePictureBlocks.length, adaptiveTags.length, 'Every adaptive homepage image must have an adaptive <picture> element')
+  for (const block of adaptivePictureBlocks) {
     const darkMatch = block.match(/<source[^>]*srcset="(\/img\/[^"]+-dark\.webp)"[^>]*media="\(prefers-color-scheme: dark\)"/)
     assert.ok(darkMatch, `Homepage <picture> missing dark WebP <source>: ${block}`)
     assert.ok(await resolveBuiltAsset(build.dest, darkMatch[1]!), `Missing dark WebP asset: ${darkMatch[1]}`)
@@ -169,6 +172,10 @@ test('builds all expected pages with mine.css theme, system color-scheme, and ad
   const guide = await build.readOutput('guide/index.html')
   assert.match(guide, /Remote access with Tailscale/, 'Guide missing Tailscale section')
   assert.match(guide, /class="doc-subnav"/, 'Guide missing sub-navigation')
+  const selfHostingGuide = await build.readOutput('guide/self-hosting/index.html')
+  assert.match(selfHostingGuide, /Raspberry Pi/, 'Self-hosting guide missing Raspberry Pi advice')
+  assert.match(selfHostingGuide, /Beelink/, 'Self-hosting guide missing mini PC advice')
+  assert.match(selfHostingGuide, /github\.com\/bcomnes\/imgbuild/, 'Self-hosting guide missing imgbuild cross-link')
 
   const serverGuides: Array<[string, RegExp[]]> = [
     ['guide/transmission/index.html', [/Desktop app \(GUI\)/, /transmission-daemon/, /settings\.json/, /Provider semantics/, /href="\/guide\/tailscale\/"/]],

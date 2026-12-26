@@ -14,7 +14,7 @@ Each source path below was reviewed for actionable issues.
 - [x] `src/blog/page.ts` — Reviewed; no actionable issue found.
 - [x] `src/blog/rss.svg` — Reviewed; no actionable issue found.
 - [x] `src/blog/style.css` — Reviewed; no actionable issue found.
-- [x] `src/client.ts` — Server and inspector tab changes now transition their content panels smoothly when motion is allowed.
+- [x] `src/client.ts` — Server and inspector tab changes transition smoothly, including an opacity and position Web Animations fallback when View Transitions are unavailable.
 - [x] `src/components/feed-links.ts` — Reviewed; no actionable issue found.
 - [x] `src/components/footer.ts` — Footer description now says “native RPC client app” and names macOS, iPhone, and iPad.
 - [x] `src/components/header.ts` — Header desktop and mobile CTA now point to the internal App Store placeholder route.
@@ -23,6 +23,7 @@ Each source path below was reviewed for actionable issues.
 - [x] `src/fonts/ds-weiss-gotisch/1001fonts-ds-weiss-gotisch-eula.txt` — Reviewed; no actionable issue found.
 - [x] `src/fonts/ds-weiss-gotisch/DSWeiss-Gotisch.ttf` — Reviewed; no actionable issue found.
 - [x] `src/global.data.ts` — Reviewed; no actionable issue found.
+- [x] `src/guide/self-hosting/page.md` — Added a self-hosting guide for Raspberry Pi and Beelink-style mini PCs, with an imgbuild cross-link for custom OS images.
 - [x] `src/globals/global.css` — Reviewed; no actionable issue found.
 - [x] `src/globals/global.vars.ts` — The global App Store URL is now the internal /app-store/ placeholder, and the hero platform line names Mac, iPhone, and iPad without OS versions.
 - [x] `src/globals/precision.theme.css` — Reviewed; no actionable issue found.
@@ -86,7 +87,7 @@ Each source path below was reviewed for actionable issues.
 - [x] `src/img/macos-compact-light.webp` — Source image: 1600×800 pixels; no actionable issue found.
 - [x] `src/img/macos-qbittorrent-dark.webp` — Source image: 1800×1150 pixels; no actionable issue found.
 - [x] `src/img/macos-qbittorrent-light.webp` — Source image: 1800×1150 pixels; no actionable issue found.
-- [x] `src/img/macos-rtorrent-dark.webp` — Source image: 1800×1150 pixels; Replaced with a fresh 1800×1150 dark rTorrent capture using eight synthetic transfers, one selected row, and the inspector hidden.
+- [x] `src/img/macos-rtorrent-dark.webp` — Source image: 1800×1150 pixels; Replaced with a fresh dark rTorrent capture showing eight synthetic transfers, five populated download folders, one selected row, and the inspector hidden.
 - [x] `src/img/macos-rtorrent-light.webp` — Source image: 1800×1150 pixels; no actionable issue found.
 - [x] `src/img/macos-transfers-dark.webp` — Source image: 1800×1150 pixels; no actionable issue found.
 - [x] `src/img/macos-transfers-light.webp` — Source image: 1800×1150 pixels; no actionable issue found.
@@ -106,11 +107,12 @@ Each source path below was reviewed for actionable issues.
 - [x] `src/lightbox.ts` — Reviewed; no actionable issue found.
 - [x] `src/not_found.md` — Reviewed; no actionable issue found.
 - [x] `src/page.ts` — Inspector desktop and iPhone galleries now select light/dark assets from the system appearance, screenshots use their intended 2× display widths, and operating system version numbers live in the FAQ.
+- [x] `src/layouts/root.layout.client.ts` — Header section highlight tracks scrolling with IntersectionObserver, avoiding repeated full-section layout reads.
 - [x] `src/pieces-demo.ts` — Reviewed; no actionable issue found.
 - [x] `src/privacy/page.md` — Reviewed; no actionable issue found.
 - [x] `src/releases/page.md` — Reviewed; no actionable issue found.
 - [x] `src/site.webmanifest` — Updated the rounded transparent 512px icon to use the `any` purpose so browsers preserve its alpha corners.
-- [x] `src/style.css` — Tab panels now use smooth view transitions with reduced-motion support, and inspector images are constrained to their 2× CSS widths.
+- [x] `src/style.css` — Tab panels use smooth view transitions with reduced-motion support, inspector images are constrained to their 2× CSS widths, and scroll reveals use a longer eased transition with less travel.
 - [x] `src/support/page.md` — Added the supported Apple OS and torrent server version requirements to the FAQ.
 - [x] `src/support/style.css` — Reviewed; no actionable issue found.
 
@@ -118,6 +120,7 @@ Each source path below was reviewed for actionable issues.
 
 Each page was captured full-page to /private/tmp/precision-web-audit-shots/ and visually reviewed.
 - [x] `home.png` — Home: Device screenshots load and remain visible through the lower page; no blank image content was found.
+- [x] `self-hosting.png` — Self-hosting guide: layout and navigation render correctly; captured at `/private/tmp/precision-web-audit-shots/self-hosting.png`.
 - [x] `about.png` — About: Content and footer are legible and balanced.
 - [x] `app-store.png` — App Store placeholder: The rebuilt capture has one title and uses the doc layout styling.
 - [x] `blog.png` — Blog index: Archive and post hierarchy are clear; subscription controls render as JSON Feed and RSS labels.
@@ -137,7 +140,7 @@ Each page was captured full-page to /private/tmp/precision-web-audit-shots/ and 
 ## Highest-value items
 
 - [x] **P1 — Finish inspector appearance variants.** Added all six light desktop captures and made desktop and iPhone gallery images follow the system light/dark appearance. Files: src/page.ts and src/img/inspector/*.
-- [x] **P1 — Replace the stale rTorrent dark screenshot.** Captured the current main transfer window with synthetic rTorrent data and the separate inspector hidden. File: src/img/macos-rtorrent-dark.webp.
+- [x] **P1 — Replace the stale rTorrent dark screenshot.** Captured the current main transfer window with synthetic rTorrent data, populated folder groups, and the separate inspector hidden. File: src/img/macos-rtorrent-dark.webp.
 - [x] **P2 — Inspect the compact device areas on the home page.** Playwright confirmed the macOS, iPad, and iPhone assets load with content and render close to 2× density; the apparent blanks came from the earlier full-page capture. Files: src/page.ts and src/img/*-compact-*.
 - [x] **P2 — Style the App Store placeholder page.** Applied the doc layout in src/app-store/page.md and confirmed the rebuilt screenshot.
 - [x] **P3 — Classify the clipped guide header.** Confirmed the repeated sticky header appears only in Playwright full-page stitching and is not a site layout defect.
@@ -150,13 +153,13 @@ Every image asset in `src/img/` was inspected for its encoded pixel dimensions a
 - Provider logos use 256×256 sources at 20, 36, or 48 CSS pixels (5.3× to 12.8×).
 - The detailed 512×512 brand icon renders at 280 CSS pixels in the hero and 160 CSS pixels in the CTA (1.83× and 3.2×); the 256px compact mark renders at 36 CSS pixels (7.1×).
 - Desktop inspector images now render at 387 CSS pixels: dark captures are 774px or 840px wide, and light captures are 840px wide, all at 2× density or higher.
-- iPhone inspector captures are 1206px wide and fit within a 700px maximum height, rendering at roughly 327 CSS pixels wide in the desktop Playwright viewport (about 3.7×); iPhone transfer mockups render at about 202–216 CSS pixels from 414px sources (1.92× to 2.05×).
+- iPhone inspector captures are 1206px wide and fit within a 700px maximum height, rendering at roughly 327 CSS pixels wide in the desktop Playwright viewport (about 3.7×); iPhone transfer mockups render at no more than 207 CSS pixels from 414px sources (2× or higher).
 - iPad mockups are 900×1200px and render between 394×525 and 424×565 CSS pixels (about 2.12×).
-- The macOS window captures are 1800×1150px and render at 604 CSS pixels or wider; the largest measured home-page presentation is 1024 CSS pixels (1.76×), with no source image upscaled above its natural CSS size.
-- Playwright confirmed the compact device images load, the light and dark inspector assets are selected correctly, and the server panel transition animation runs.
+- The macOS window captures are 1800×1150px and render at no more than 900 CSS pixels (2×); provider screenshots are capped at 900 CSS pixels and centered.
+- Playwright confirmed the compact device images load, the light and dark inspector assets are selected correctly, server and inspector panels animate with View Transitions disabled, and the active navigation marker follows the current section.
 
 ## Capture notes
 
-- Playwright launched Chromium and captured 16 pages; no JavaScript page errors were reported.
+- Playwright launched Chromium and captured 17 pages; no JavaScript page errors were reported.
 - All visible images outside the home-page gallery loaded. Hidden gallery panels were excluded from image-load results because they are intentionally hidden until selected.
 - Captures are temporary review artifacts and are not part of the site build.

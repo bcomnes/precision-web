@@ -1,13 +1,53 @@
 import { initPhotoLightbox } from './lightbox.ts'
 import { initPiecesDemo } from './pieces-demo.ts'
 
-function updateTabPanels (update: () => void, animate: boolean): void {
-  if (!animate || typeof document.startViewTransition !== 'function') {
+const tabPanelAnimations = new WeakMap<HTMLElement, Animation>()
+
+function updateTabPanels (panels: HTMLElement[], update: () => void, animate: boolean): void {
+  if (!animate) {
     update()
     return
   }
 
-  document.startViewTransition(update)
+  for (const panel of panels) {
+    tabPanelAnimations.get(panel)?.cancel()
+    tabPanelAnimations.delete(panel)
+  }
+
+  if (typeof document.startViewTransition === 'function') {
+    document.startViewTransition(update)
+    return
+  }
+
+  const previous = panels.filter(panel => !panel.hidden)
+  update()
+  const active = panels.filter(panel => !panel.hidden)
+
+  for (const panel of previous) {
+    if (active.includes(panel)) continue
+    panel.hidden = false
+    const animation = panel.animate([
+      { opacity: 1, transform: 'translateY(0)' },
+      { opacity: 0, transform: 'translateY(-5px)' },
+    ], { duration: 180, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' })
+    tabPanelAnimations.set(panel, animation)
+    animation.onfinish = () => {
+      if (tabPanelAnimations.get(panel) !== animation) return
+      panel.hidden = true
+      tabPanelAnimations.delete(panel)
+    }
+  }
+
+  for (const panel of active) {
+    const animation = panel.animate([
+      { opacity: 0, transform: 'translateY(5px)' },
+      { opacity: 1, transform: 'translateY(0)' },
+    ], { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' })
+    tabPanelAnimations.set(panel, animation)
+    animation.onfinish = () => {
+      if (tabPanelAnimations.get(panel) === animation) tabPanelAnimations.delete(panel)
+    }
+  }
 }
 
 function initServerTabs (): void {
@@ -52,7 +92,7 @@ function initServerTabs (): void {
 
     positionIndicator(targetTab, shouldAnimate)
 
-    updateTabPanels(() => {
+    updateTabPanels(panels, () => {
       for (const panel of panels) {
         const isActive = panel.id === targetId
         panel.hidden = !isActive
@@ -138,8 +178,9 @@ function initInspectorGallery (): void {
       tab.setAttribute('aria-selected', String(selected))
       tab.tabIndex = selected ? 0 : -1
     }
-    updateTabPanels(() => {
-      for (const panel of gallery.querySelectorAll<HTMLElement>('[data-inspector-panel], [data-inspector-mobile-panel]')) {
+    const panels = [...gallery.querySelectorAll<HTMLElement>('[data-inspector-panel], [data-inspector-mobile-panel]')]
+    updateTabPanels(panels, () => {
+      for (const panel of panels) {
         const mobilePanel = panel.hasAttribute('data-inspector-mobile-panel')
         const sectionMatches = panel.dataset.inspectorPanel === section || panel.dataset.inspectorMobilePanel === section
         const platformMatches = platform === 'ios' ? mobilePanel : !mobilePanel
@@ -213,13 +254,18 @@ function initScrollReveal (): void {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue
       const element = entry.target as HTMLElement
-      const settleAfterTransition = (): void => element.classList.add('is-settled')
-      element.addEventListener('transitionend', settleAfterTransition, { once: true })
-      window.setTimeout(settleAfterTransition, 500)
+      const settleAfterTransition = (event: TransitionEvent): void => {
+        if (event.propertyName !== 'opacity') return
+        element.classList.remove('is-animating')
+        element.classList.add('is-settled')
+        element.removeEventListener('transitionend', settleAfterTransition)
+      }
+      element.classList.add('is-animating')
+      element.addEventListener('transitionend', settleAfterTransition)
       window.requestAnimationFrame(() => element.classList.add('is-visible'))
       observer.unobserve(element)
     }
-  }, { threshold: 0.01, rootMargin: '0px 0px 40px 0px' })
+  }, { threshold: 0.01, rootMargin: '0px 0px 64px 0px' })
 
   for (const item of pending) observer.observe(item)
 }

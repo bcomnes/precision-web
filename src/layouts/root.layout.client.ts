@@ -55,15 +55,7 @@ function initSectionNavigation (): void {
   if (sections.length === 0) return
   const pageLinks = [...document.querySelectorAll<HTMLAnchorElement>('.site-nav-link[aria-current="page"], .mobile-nav-link[aria-current="page"]')]
 
-  let framePending = false
-  const update = (): void => {
-    framePending = false
-    const marker = (document.querySelector<HTMLElement>('[data-site-header]')?.getBoundingClientRect().bottom ?? 0) + 24
-    let activeID: string | undefined
-    for (const item of sections) {
-      if (item.section.getBoundingClientRect().top <= marker) activeID = item.id
-    }
-
+  const setActive = (activeID?: string): void => {
     for (const link of sectionLinks) {
       if (link.dataset.navSection === activeID) link.setAttribute('aria-current', 'location')
       else if (link.getAttribute('aria-current') === 'location') link.removeAttribute('aria-current')
@@ -74,16 +66,28 @@ function initSectionNavigation (): void {
       for (const link of pageLinks) link.setAttribute('aria-current', 'page')
     }
   }
-  const scheduleUpdate = (): void => {
-    if (framePending) return
-    framePending = true
-    window.requestAnimationFrame(update)
-  }
 
-  window.addEventListener('scroll', scheduleUpdate, { passive: true })
-  window.addEventListener('resize', scheduleUpdate)
-  window.addEventListener('hashchange', scheduleUpdate)
-  update()
+  const marker = (document.querySelector<HTMLElement>('[data-site-header]')?.getBoundingClientRect().bottom ?? 0) + 24
+  const initial = [...sections].reverse().find(item => item.section.getBoundingClientRect().top <= marker)
+  setActive(initial?.id)
+
+  const intersecting = new Set<string>()
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const id = (entry.target as HTMLElement).id
+      if (entry.isIntersecting) intersecting.add(id)
+      else intersecting.delete(id)
+    }
+
+    const active = [...sections].reverse().find(item => intersecting.has(item.id))
+    if (active) setActive(active.id)
+    else if (initial === undefined && window.scrollY < marker) setActive()
+  }, {
+    rootMargin: `-${marker}px 0px -65% 0px`,
+    threshold: 0,
+  })
+
+  for (const item of sections) observer.observe(item.section)
 }
 
 initSectionNavigation()

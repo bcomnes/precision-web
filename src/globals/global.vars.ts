@@ -115,6 +115,11 @@ const globalVars: GlobalVars = {
       logoDark: '/img/client-rtorrent-dark.webp',
     },
     {
+      label: 'Self-hosting',
+      href: '/guide/self-hosting/',
+      icon: 'server',
+    },
+    {
       label: 'Tailscale',
       href: '/guide/tailscale/',
       icon: 'tailscale',

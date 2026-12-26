@@ -32,6 +32,7 @@ For rTorrent, the gateway must forward `Content-Type: application/json` and JSON
 
 Step-by-step configuration examples for each supported server and private remote access:
 
+- [Self-hosting a torrent server](/guide/self-hosting/) — Raspberry Pi and x86-64 mini PC planning, image customization with imgbuild, and private access.
 - [Setting up Transmission](/guide/transmission/) — desktop app (GUI) and headless `transmission-daemon` `settings.json`.
 - [Setting up qBittorrent](/guide/qbittorrent/) — desktop app (GUI) and headless `qbittorrent-nox` `qBittorrent.conf`.
 - [Setting up rTorrent](/guide/rtorrent/) — minimal `~/.rtorrent.rc` and `nginx` HTTP-to-SCGI gateway example.
@@ -96,6 +97,7 @@ Server addresses must remain reachable from every device that connects.
 
 ## Provider guides & troubleshooting
 
+- [Self-hosting a torrent server](/guide/self-hosting/) — Raspberry Pi, Beelink-style mini PC, OS image building, and security basics.
 - [Setting up Transmission](/guide/transmission/) — desktop and daemon config, port diagnostics, and RPC capabilities.
 - [Setting up qBittorrent](/guide/qbittorrent/) — Web UI and `qbittorrent-nox` config, Force Start, cookies, and API semantics.
 - [Setting up rTorrent](/guide/rtorrent/) — `.rtorrent.rc`, `nginx` SCGI gateway, JSON-RPC behavior, and erase-hook notes.
