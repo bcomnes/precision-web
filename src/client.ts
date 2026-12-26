@@ -73,68 +73,6 @@ function initServerTabs (): void {
   activate(initial)
 }
 
-function initScrollReveal (): void {
-  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))
-  if (items.length === 0) return
-
-  const settle = (el: HTMLElement): void => {
-    el.classList.add('is-visible', 'is-settled')
-  }
-
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (prefersReduced || !('IntersectionObserver' in window)) {
-    for (const item of items) {
-      settle(item)
-    }
-    return
-  }
-
-  const revealThreshold = window.innerHeight + 40
-  const pending: HTMLElement[] = []
-  for (const item of items) {
-    if (item.getBoundingClientRect().top < revealThreshold) {
-      settle(item)
-    } else {
-      pending.push(item)
-    }
-  }
-
-  if (pending.length === 0) return
-
-  document.documentElement.classList.add('js-reveal')
-
-  const reveal = (el: HTMLElement): void => {
-    let settled = false
-    const finish = (): void => {
-      if (settled) return
-      settled = true
-      el.classList.add('is-settled')
-    }
-    el.addEventListener('transitionend', finish, { once: true })
-    window.setTimeout(finish, 500)
-    window.requestAnimationFrame(() => {
-      el.classList.add('is-visible')
-    })
-  }
-
-  const observer = new IntersectionObserver(
-    entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          reveal(entry.target as HTMLElement)
-          observer.unobserve(entry.target)
-        }
-      }
-    },
-    { threshold: 0.01, rootMargin: '0px 0px 40px 0px' }
-  )
-
-  for (const item of pending) {
-    observer.observe(item)
-  }
-}
-
 initServerTabs()
 initPiecesDemo()
 initPhotoLightbox({ gallery: '#main', followSlide: true })
-initScrollReveal()

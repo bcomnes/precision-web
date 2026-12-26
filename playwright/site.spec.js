@@ -359,9 +359,9 @@ test('progressive enhancement keeps content readable without JavaScript', async 
       await expect(page.locator(`#${id}`)).toBeVisible()
     }
 
-    const hiddenReveals = await page.locator('[data-reveal]').evaluateAll(els =>
+    const hiddenSections = await page.locator('#main > section').evaluateAll(els =>
       els.filter(el => Number(getComputedStyle(el).opacity) < 1).length)
-    expect(hiddenReveals).toBe(0)
+    expect(hiddenSections).toBe(0)
 
     await expect(page.locator('a.device-mac[data-lightbox]')).toHaveAttribute('href', '/img/macos-transfers-light.webp')
   } finally {

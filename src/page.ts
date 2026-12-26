@@ -255,7 +255,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
 
   <section class="section section-subtle" id="servers">
     <div class="section-inner">
-      <div class="section-heading" data-reveal>
+      <div class="section-heading">
         <p class="section-eyebrow">Multi-Server Support</p>
         <h2 class="section-title">Three servers. One native workspace.</h2>
         <p class="section-lead">
@@ -263,7 +263,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
         </p>
       </div>
 
-      <div class="server-tabs" data-server-tabs data-reveal>
+      <div class="server-tabs" data-server-tabs>
         <div class="server-tablist" role="tablist" aria-label="Supported torrent servers">
           ${servers.map((server, idx) => html`
             <button
@@ -358,7 +358,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
         </div>
       </div>
 
-      <aside class="tailscale-callout" aria-labelledby="tailscale-callout-title" data-reveal>
+      <aside class="tailscale-callout" aria-labelledby="tailscale-callout-title">
         <div class="tailscale-icon" aria-hidden="true">
           ${renderIcon('tailscale')}
         </div>
@@ -385,7 +385,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
 
   <section class="section">
     <div class="section-inner showcase-stack">
-      <div class="showcase-row" data-reveal>
+      <div class="showcase-row">
         <div class="showcase-copy">
           <p class="section-eyebrow">Piece & Availability Maps</p>
           <h2 class="showcase-title">Know what’s complete at a glance.</h2>
@@ -458,7 +458,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
         </div>
       </div>
 
-      <div class="showcase-row showcase-row-reverse" data-reveal>
+      <div class="showcase-row showcase-row-reverse">
         <div class="showcase-copy">
           <p class="section-eyebrow">Compact View & Keyboard Control</p>
           <h2 class="showcase-title">Quietly dense when you need it.</h2>
@@ -495,7 +495,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
         </div>
       </div>
 
-      <div class="showcase-row showcase-row-paired" data-reveal>
+      <div class="showcase-row showcase-row-paired">
         <div class="showcase-copy">
           <p class="section-eyebrow">Compact on Touch Devices</p>
           <h2 class="showcase-title">Dense control on iPad and iPhone.</h2>
@@ -545,7 +545,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
 
   <section class="section section-subtle" id="platforms">
     <div class="section-inner">
-      <div class="section-heading" data-reveal>
+      <div class="section-heading">
         <p class="section-eyebrow">Apple Ecosystem</p>
         <h2 class="section-title">Designed for every screen you carry.</h2>
         <p class="section-lead">
@@ -553,7 +553,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
         </p>
       </div>
 
-      <div class="platform-grid" data-reveal>
+      <div class="platform-grid">
         <article class="platform-card">
           <div class="card-icon">${renderIcon('laptop')}</div>
           <h3 class="card-title">macOS 14+</h3>
@@ -581,7 +581,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
 
   <section class="section" id="features">
     <div class="section-inner">
-      <div class="section-heading" data-reveal>
+      <div class="section-heading">
         <p class="section-eyebrow">Every Detail Considered</p>
         <h2 class="section-title">And so much more.</h2>
         <p class="section-lead">
@@ -589,7 +589,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
         </p>
       </div>
 
-      <div class="feature-grid" data-reveal>
+      <div class="feature-grid">
         ${features.map(feature => html`
           <article class="feature-card">
             <div class="card-icon card-icon-subtle">${renderIcon(feature.icon)}</div>
@@ -602,7 +602,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
   </section>
 
   <section class="cta-section">
-    <div class="cta-card" data-reveal>
+    <div class="cta-card">
       ${brandIcon('cta-app-icon', 160)}
       <h2 class="cta-title">Ready when your server is.</h2>
       <p class="cta-subtitle">
