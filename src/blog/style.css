@@ -32,6 +32,10 @@
   font-size: 0.88rem;
 }
 
+.blog-year-index .blog-feed-links {
+  margin-top: 14px;
+}
+
 .blog-feed-links a {
   display: inline-flex;
   align-items: center;
