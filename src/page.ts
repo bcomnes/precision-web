@@ -63,8 +63,8 @@ const servers: ServerSpec[] = [
     guideHref: '/guide/qbittorrent/',
     screenshotLight: '/img/macos-qbittorrent-light.webp',
     screenshotDark: '/img/macos-qbittorrent-dark.webp',
-    width: 1800,
-    height: 1150,
+    width: 2880,
+    height: 1840,
     alt: 'Precision on macOS connected to qBittorrent showing downloading, seeding, queued, verifying, and stalled transfers',
     caption: 'macOS · qBittorrent — native transfer list, stalled state, and piece bars',
     highlights: [
