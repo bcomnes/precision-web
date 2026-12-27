@@ -12,12 +12,6 @@ const blogIndex: PageFunction<GlobalVars, string, BlogPageData> = ({ data }) => 
       <h1>Blog</h1>
       <p>Notes and updates about Precision and its development.</p>
       ${feedLinks()}
-      <nav class="blog-archives" aria-label="Blog archives">
-        <h2>Archives</h2>
-        <ul>
-          ${data.blogIndexes.map(index => html`<li><a href="/blog/${index.year}/">${index.year}</a><span>${index.posts.length} ${index.posts.length === 1 ? 'post' : 'posts'}</span></li>`)}
-        </ul>
-      </nav>
       <ol class="blog-post-list">
         ${data.blogPosts.map(post => html`
           <li>
@@ -27,6 +21,12 @@ const blogIndex: PageFunction<GlobalVars, string, BlogPageData> = ({ data }) => 
           </li>
         `)}
       </ol>
+      <nav class="blog-archives" aria-label="Blog archives">
+        <h2>Archives</h2>
+        <ul>
+          ${data.blogIndexes.map(index => html`<li><a href="/blog/${index.year}/">${index.year}</a><span>${index.posts.length} ${index.posts.length === 1 ? 'post' : 'posts'}</span></li>`)}
+        </ul>
+      </nav>
     </div>
   `)
 }
