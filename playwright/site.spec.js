@@ -236,7 +236,16 @@ test('inspector tabs crossfade without zoom and preload their screenshots', asyn
     })
   })
 
+  const sectionIndicator = page.locator('.inspector-section-tabs .tab-selection-indicator')
+  const platformIndicator = page.locator('.inspector-platform-tabs .tab-selection-indicator')
+  await expect(sectionIndicator).toBeAttached()
+  await expect(platformIndicator).toBeAttached()
+  const generalTransform = await sectionIndicator.evaluate(element => element.style.transform)
+  const desktopTransform = await platformIndicator.evaluate(element => element.style.transform)
+
   await page.getByRole('tab', { name: 'Files' }).click()
+  await expect(sectionIndicator).toHaveClass(/is-animated/)
+  expect(await sectionIndicator.evaluate(element => element.style.transform)).not.toBe(generalTransform)
   const nextPanel = page.locator('#inspector-panel-files')
   const previousPanel = page.locator('#inspector-panel-general')
   await expect(nextPanel).toBeVisible()
@@ -245,6 +254,10 @@ test('inspector tabs crossfade without zoom and preload their screenshots', asyn
   expect(JSON.stringify(animations)).not.toContain('scale(')
   expect(await page.evaluate(() => window.inspectorViewTransitionCalls)).toBe(0)
   await expect(previousPanel).toBeHidden()
+
+  await page.getByRole('tab', { name: 'iPhone' }).click()
+  await expect(platformIndicator).toHaveClass(/is-animated/)
+  expect(await platformIndicator.evaluate(element => element.style.transform)).not.toBe(desktopTransform)
 })
 
 test('PhotoSwipe lightbox animates between slides, follows active slide into view, reveals hidden tabs, and restores focus', async ({ page }) => {

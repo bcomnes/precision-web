@@ -49,6 +49,39 @@ function updateTabPanels (panels: HTMLElement[], update: () => void, animate: bo
   }
 }
 
+function addTabSelectionIndicator (
+  tablist: HTMLElement,
+  tabs: HTMLButtonElement[],
+  reducedMotion: MediaQueryList,
+  className = 'tab-selection-indicator'
+): (targetTab: HTMLButtonElement, animate: boolean) => void {
+  const indicator = document.createElement('span')
+  indicator.className = className
+  indicator.setAttribute('aria-hidden', 'true')
+  tablist.prepend(indicator)
+  tablist.classList.add('has-indicator')
+
+  const positionIndicator = (targetTab: HTMLButtonElement, animate: boolean): void => {
+    indicator.classList.toggle('is-animated', animate && !reducedMotion.matches)
+    indicator.style.width = `${targetTab.offsetWidth}px`
+    indicator.style.transform = `translate3d(${targetTab.offsetLeft}px, 0, 0)`
+  }
+
+  const resyncIndicator = (): void => {
+    const selectedTab = tabs.find(tab => tab.getAttribute('aria-selected') === 'true')
+    if (selectedTab) positionIndicator(selectedTab, false)
+  }
+
+  if ('ResizeObserver' in window) {
+    const resizeObserver = new ResizeObserver(resyncIndicator)
+    resizeObserver.observe(tablist)
+    for (const tab of tabs) resizeObserver.observe(tab)
+  }
+  document.fonts?.ready.then(resyncIndicator)
+
+  return positionIndicator
+}
+
 function preloadInspectorImages (gallery: HTMLElement): void {
   const connection = navigator as Navigator & { connection?: { saveData?: boolean } }
   if (connection.connection?.saveData) return
@@ -94,20 +127,10 @@ function initServerTabs (): void {
   if (!tablist || tabs.length === 0 || panels.length === 0) return
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const indicator = document.createElement('span')
-  indicator.className = 'server-tab-indicator'
-  indicator.setAttribute('aria-hidden', 'true')
-  tablist.prepend(indicator)
-  tablist.classList.add('has-indicator')
+  const positionIndicator = addTabSelectionIndicator(tablist, tabs, reducedMotion, 'server-tab-indicator')
   container.classList.add('is-enhanced')
 
   let currentIndex = -1
-
-  const positionIndicator = (targetTab: HTMLButtonElement, animate: boolean): void => {
-    indicator.classList.toggle('is-animated', animate && !reducedMotion.matches)
-    indicator.style.width = `${targetTab.offsetWidth}px`
-    indicator.style.transform = `translate3d(${targetTab.offsetLeft}px, 0, 0)`
-  }
 
   const activate = (targetTab: HTMLButtonElement, moveFocus = false, animate = true): void => {
     const targetId = targetTab.getAttribute('aria-controls')
@@ -177,17 +200,6 @@ function initServerTabs (): void {
 
   const initial = tabs.find(tab => tab.getAttribute('aria-selected') === 'true') ?? tabs[0]
   activate(initial, false, false)
-
-  const resyncIndicator = (): void => {
-    const activeTab = tabs[currentIndex]
-    if (activeTab) positionIndicator(activeTab, false)
-  }
-
-  if ('ResizeObserver' in window) {
-    const resizeObserver = new ResizeObserver(resyncIndicator)
-    resizeObserver.observe(tablist)
-  }
-  document.fonts?.ready.then(resyncIndicator)
 }
 
 function initInspectorGallery (): void {
@@ -198,9 +210,18 @@ function initInspectorGallery (): void {
   const platformTabs = [...gallery.querySelectorAll<HTMLButtonElement>('[data-inspector-platform]')]
   const sectionTabs = [...gallery.querySelectorAll<HTMLButtonElement>('[data-inspector-tab]')]
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const platformTablist = gallery.querySelector<HTMLElement>('.inspector-platform-tabs')
+  const sectionTablist = gallery.querySelector<HTMLElement>('.inspector-section-tabs')
+  const positionPlatformIndicator = platformTablist
+    ? addTabSelectionIndicator(platformTablist, platformTabs, reducedMotion)
+    : null
+  const positionSectionIndicator = sectionTablist
+    ? addTabSelectionIndicator(sectionTablist, sectionTabs, reducedMotion)
+    : null
   let currentSelection = ''
   const activate = (platform: 'desktop' | 'ios', section: string, focus?: HTMLButtonElement): void => {
     const selection = `${platform}:${section}`
+    const [previousPlatform, previousSection] = currentSelection.split(':')
     const shouldAnimate = currentSelection !== '' && selection !== currentSelection && !reducedMotion.matches
     currentSelection = selection
     for (const tab of platformTabs) {
@@ -213,6 +234,10 @@ function initInspectorGallery (): void {
       tab.setAttribute('aria-selected', String(selected))
       tab.tabIndex = selected ? 0 : -1
     }
+    const selectedPlatformTab = platformTabs.find(tab => tab.dataset.inspectorPlatform === platform)
+    const selectedSectionTab = sectionTabs.find(tab => tab.dataset.inspectorTab === section)
+    if (selectedPlatformTab) positionPlatformIndicator?.(selectedPlatformTab, shouldAnimate && previousPlatform !== platform)
+    if (selectedSectionTab) positionSectionIndicator?.(selectedSectionTab, shouldAnimate && previousSection !== section)
     const panels = [...gallery.querySelectorAll<HTMLElement>('[data-inspector-panel], [data-inspector-mobile-panel]')]
     updateTabPanels(panels, () => {
       for (const panel of panels) {

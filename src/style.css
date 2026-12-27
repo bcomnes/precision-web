@@ -680,7 +680,8 @@ html.js-reveal [data-reveal].is-settled {
   display: none;
 }
 
-.server-tab-indicator {
+.server-tab-indicator,
+.tab-selection-indicator {
   position: absolute;
   top: 4px;
   left: 0;
@@ -693,7 +694,8 @@ html.js-reveal [data-reveal].is-settled {
   will-change: transform, width;
 }
 
-.server-tab-indicator.is-animated {
+.server-tab-indicator.is-animated,
+.tab-selection-indicator.is-animated {
   transition: transform 0.28s var(--ease), width 0.28s var(--ease);
 }
 
@@ -751,7 +753,8 @@ html.js-reveal [data-reveal].is-settled {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .server-tab-indicator.is-animated {
+  .server-tab-indicator.is-animated,
+  .tab-selection-indicator.is-animated {
     transition: none;
   }
 }
@@ -820,6 +823,8 @@ html.js-reveal [data-reveal].is-settled {
 
 .inspector-platform-tabs button,
 .inspector-section-tabs button {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -842,6 +847,12 @@ html.js-reveal [data-reveal].is-settled {
   color: var(--text);
   background: var(--layer-background);
   box-shadow: var(--shadow-sm);
+}
+
+.inspector-platform-tabs.has-indicator button[aria-selected='true'],
+.inspector-section-tabs.has-indicator button[aria-selected='true'] {
+  background: transparent;
+  box-shadow: none;
 }
 
 .inspector-image-panel {
