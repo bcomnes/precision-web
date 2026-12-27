@@ -808,6 +808,7 @@ html.js-reveal [data-reveal].is-settled {
 
 .inspector-platform-tabs,
 .inspector-section-tabs {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 3px;

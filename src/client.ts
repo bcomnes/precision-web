@@ -8,11 +8,6 @@ const tabPanelEasing = CSS.supports('-webkit-backdrop-filter', 'blur(1px)') &&
   : 'cubic-bezier(0.22, 1, 0.36, 1)'
 
 function updateTabPanels (panels: HTMLElement[], update: () => void, animate: boolean): void {
-  if (!animate) {
-    update()
-    return
-  }
-
   for (const panel of panels) {
     tabPanelAnimations.get(panel)?.cancel()
     tabPanelAnimations.delete(panel)
@@ -20,6 +15,7 @@ function updateTabPanels (panels: HTMLElement[], update: () => void, animate: bo
 
   const previous = panels.filter(panel => !panel.hidden)
   update()
+  if (!animate) return
   const active = panels.filter(panel => !panel.hidden)
 
   for (const panel of previous) {
@@ -33,6 +29,7 @@ function updateTabPanels (panels: HTMLElement[], update: () => void, animate: bo
     animation.onfinish = () => {
       if (tabPanelAnimations.get(panel) !== animation) return
       panel.hidden = true
+      animation.cancel()
       tabPanelAnimations.delete(panel)
     }
   }
@@ -232,6 +229,7 @@ function initInspectorGallery (): void {
     for (const tab of sectionTabs) {
       const selected = tab.dataset.inspectorTab === section
       tab.setAttribute('aria-selected', String(selected))
+      tab.setAttribute('aria-controls', `inspector-${platform === 'ios' ? 'mobile-' : ''}panel-${tab.dataset.inspectorTab}`)
       tab.tabIndex = selected ? 0 : -1
     }
     const selectedPlatformTab = platformTabs.find(tab => tab.dataset.inspectorPlatform === platform)

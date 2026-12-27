@@ -260,6 +260,31 @@ test('inspector tabs crossfade without zoom and preload their screenshots', asyn
   expect(await platformIndicator.evaluate(element => element.style.transform)).not.toBe(desktopTransform)
 })
 
+test('returning to a tab restores its content after the previous fade', async ({ page }) => {
+  await page.goto('/#inspector')
+
+  for (const name of ['Supported torrent servers', 'Inspector device', 'Inspector section']) {
+    const tabs = page.getByRole('tablist', { name })
+    await expect(tabs).toBeVisible()
+    const indicator = tabs.locator('.server-tab-indicator, .tab-selection-indicator')
+    expect(await indicator.evaluate(element => element.offsetParent === element.parentElement)).toBe(true)
+  }
+
+  const switches = [
+    ['qBittorrent', 'Transmission', '#panel-transmission'],
+    ['Files', 'General Info', '#inspector-panel-general'],
+    ['iPhone', 'Desktop', '#inspector-panel-general'],
+  ]
+  for (const [otherTab, originalTab, originalPanelSelector] of switches) {
+    const originalPanel = page.locator(originalPanelSelector)
+    await page.getByRole('tab', { name: otherTab, exact: true }).click()
+    await expect(originalPanel).toBeHidden()
+    await page.getByRole('tab', { name: originalTab, exact: true }).click()
+    await expect(originalPanel).toBeVisible()
+    await expect(originalPanel).toHaveCSS('opacity', '1')
+  }
+})
+
 test('PhotoSwipe lightbox animates between slides, follows active slide into view, reveals hidden tabs, and restores focus', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')

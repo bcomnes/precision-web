@@ -424,7 +424,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
         <h2 class="section-title">The details are one tap away.</h2>
         <p class="section-lead">Switch between transfer details, activity, trackers, peers, files, and options. These captures use synthetic demo data.</p>
       </div>
-      <div class="inspector-gallery" data-inspector-gallery data-reveal>
+      <div class="inspector-gallery" data-inspector-gallery>
         <div class="inspector-platform-tabs" role="tablist" aria-label="Inspector device">
           <button type="button" role="tab" id="inspector-platform-desktop" aria-controls="inspector-platform-panel" aria-selected="true" data-inspector-platform="desktop">Desktop</button>
           <button type="button" role="tab" id="inspector-platform-ios" aria-controls="inspector-platform-panel" aria-selected="false" data-inspector-platform="ios" tabindex="-1">iPhone</button>
@@ -447,7 +447,7 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
             </figure>
           `)}
           ${inspectorSections.map(item => html`
-            <figure class="inspector-image-item" role="tabpanel" aria-labelledby="inspector-tab-${item.id}" data-inspector-mobile-panel="${item.id}" hidden>
+            <figure class="inspector-image-item" id="inspector-mobile-panel-${item.id}" role="tabpanel" aria-labelledby="inspector-tab-${item.id}" data-inspector-mobile-panel="${item.id}" hidden>
               <picture>
                 <source media="(prefers-color-scheme: dark)" srcset="/img/inspector/${item.id}-ios-dark.png 2x" type="image/png" />
                 <img src="/img/inspector/${item.id}-ios.png" srcset="/img/inspector/${item.id}-ios.png 2x" width="603" height="1311" alt="Precision iPhone ${item.label} inspector with synthetic Transmission demo data" loading="lazy" />
