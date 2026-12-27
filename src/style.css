@@ -688,7 +688,7 @@ html.js-reveal [data-reveal].is-settled {
   height: calc(100% - 8px);
   border-radius: var(--radius-pill);
   background: var(--layer-background);
-  box-shadow: var(--shadow-sm);
+  box-shadow: inset 0 0 0 1px var(--tab-selection-outline, transparent), var(--shadow-sm);
   pointer-events: none;
   z-index: 0;
   will-change: transform, width;
@@ -738,7 +738,7 @@ html.js-reveal [data-reveal].is-settled {
 .server-tab[aria-selected='true'] {
   background: var(--layer-background);
   color: var(--text);
-  box-shadow: var(--shadow-sm);
+  box-shadow: inset 0 0 0 1px var(--tab-selection-outline, transparent), var(--shadow-sm);
 }
 
 .server-tablist.has-indicator .server-tab[aria-selected='true'] {
@@ -750,6 +750,20 @@ html.js-reveal [data-reveal].is-settled {
   width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+}
+
+.server-panels,
+.inspector-image-panel {
+  position: relative;
+  align-items: start;
+}
+
+/* Let the selected panel determine the height while the old one fades out. */
+.server-panel[data-tab-leaving],
+.inspector-image-item[data-tab-leaving] {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -847,7 +861,16 @@ html.js-reveal [data-reveal].is-settled {
 .inspector-section-tabs button[aria-selected='true'] {
   color: var(--text);
   background: var(--layer-background);
-  box-shadow: var(--shadow-sm);
+  box-shadow: inset 0 0 0 1px var(--tab-selection-outline, transparent), var(--shadow-sm);
+}
+
+@media (prefers-color-scheme: dark) {
+  .server-tablist,
+  .inspector-platform-tabs,
+  .inspector-section-tabs {
+    --tab-selection-outline: var(--border-strong);
+    background: var(--background);
+  }
 }
 
 .inspector-platform-tabs.has-indicator button[aria-selected='true'],

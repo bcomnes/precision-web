@@ -2,43 +2,70 @@ import { initPhotoLightbox } from './lightbox.ts'
 import { initPiecesDemo } from './pieces-demo.ts'
 
 const tabPanelAnimations = new WeakMap<HTMLElement, Animation>()
-const tabPanelEasing = CSS.supports('-webkit-backdrop-filter', 'blur(1px)') &&
+const tabPanelDuration = 320
+// Keep the fade on Safari's main thread while its threaded animations can stall during scroll.
+const tabFadeEasing = CSS.supports('-webkit-backdrop-filter', 'blur(1px)') &&
   CSS.supports('animation-timing-function', 'linear(0, 1)')
-  ? 'linear(0, 0.27 6.5%, 0.49 13%, 0.66 21%, 0.78 29%, 0.88 40%, 0.94 51%, 0.97 64%, 0.99 77%, 1)'
-  : 'cubic-bezier(0.22, 1, 0.36, 1)'
+  ? 'linear(0, 0.16 20%, 0.5 50%, 0.84 80%, 1)'
+  : 'linear'
 
-function updateTabPanels (panels: HTMLElement[], update: () => void, animate: boolean): void {
+function updateTabPanels (container: HTMLElement, panels: HTMLElement[], update: () => void, animate: boolean): void {
+  const startHeight = animate ? container.getBoundingClientRect().height : 0
+  const previousStyles = new Map<HTMLElement, Keyframe>()
+  if (animate) {
+    for (const panel of panels) {
+      if (panel.hidden) continue
+      const { opacity, transform } = getComputedStyle(panel)
+      previousStyles.set(panel, { opacity, transform })
+    }
+  }
+
+  tabPanelAnimations.get(container)?.cancel()
+  tabPanelAnimations.delete(container)
   for (const panel of panels) {
     tabPanelAnimations.get(panel)?.cancel()
     tabPanelAnimations.delete(panel)
+    panel.removeAttribute('data-tab-leaving')
   }
 
-  const previous = panels.filter(panel => !panel.hidden)
   update()
   if (!animate) return
-  const active = panels.filter(panel => !panel.hidden)
+  const endHeight = container.getBoundingClientRect().height
+  if (Math.abs(endHeight - startHeight) > 1) {
+    const resize = container.animate(
+      [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+      { duration: tabPanelDuration, easing: 'ease-in-out', fill: 'backwards' }
+    )
+    tabPanelAnimations.set(container, resize)
+    resize.onfinish = () => {
+      if (tabPanelAnimations.get(container) === resize) tabPanelAnimations.delete(container)
+    }
+  }
 
-  for (const panel of previous) {
-    if (active.includes(panel)) continue
+  for (const [panel, start] of previousStyles) {
+    if (!panel.hidden) continue
+    panel.setAttribute('data-tab-leaving', '')
     panel.hidden = false
     const animation = panel.animate([
-      { opacity: 1, transform: 'translateY(0)' },
+      start,
       { opacity: 0, transform: 'translateY(-5px)' },
-    ], { duration: 180, easing: tabPanelEasing, fill: 'forwards' })
+    ], { duration: tabPanelDuration, easing: tabFadeEasing, fill: 'both' })
     tabPanelAnimations.set(panel, animation)
     animation.onfinish = () => {
       if (tabPanelAnimations.get(panel) !== animation) return
       panel.hidden = true
+      panel.removeAttribute('data-tab-leaving')
       animation.cancel()
       tabPanelAnimations.delete(panel)
     }
   }
 
-  for (const panel of active) {
+  for (const panel of panels) {
+    if (panel.hidden || panel.hasAttribute('data-tab-leaving')) continue
     const animation = panel.animate([
-      { opacity: 0, transform: 'translateY(5px)' },
+      previousStyles.get(panel) ?? { opacity: 0, transform: 'translateY(5px)' },
       { opacity: 1, transform: 'translateY(0)' },
-    ], { duration: 240, easing: tabPanelEasing })
+    ], { duration: tabPanelDuration, easing: tabFadeEasing, fill: 'backwards' })
     tabPanelAnimations.set(panel, animation)
     animation.onfinish = () => {
       if (tabPanelAnimations.get(panel) === animation) tabPanelAnimations.delete(panel)
@@ -119,9 +146,10 @@ function initServerTabs (): void {
   if (!container) return
 
   const tablist = container.querySelector<HTMLElement>('[role="tablist"]')
+  const panelContainer = container.querySelector<HTMLElement>('.server-panels')
   const tabs = Array.from(container.querySelectorAll<HTMLButtonElement>('[role="tab"]'))
   const panels = Array.from(container.querySelectorAll<HTMLElement>('[role="tabpanel"]'))
-  if (!tablist || tabs.length === 0 || panels.length === 0) return
+  if (!tablist || !panelContainer || tabs.length === 0 || panels.length === 0) return
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   const positionIndicator = addTabSelectionIndicator(tablist, tabs, reducedMotion, 'server-tab-indicator')
@@ -135,6 +163,10 @@ function initServerTabs (): void {
 
     const nextIndex = tabs.indexOf(targetTab)
     const prevIndex = currentIndex
+    if (nextIndex === prevIndex) {
+      if (moveFocus) targetTab.focus()
+      return
+    }
     const shouldAnimate = animate && prevIndex !== -1 && nextIndex !== prevIndex && !reducedMotion.matches
     currentIndex = nextIndex
 
@@ -146,7 +178,7 @@ function initServerTabs (): void {
 
     positionIndicator(targetTab, shouldAnimate)
 
-    updateTabPanels(panels, () => {
+    updateTabPanels(panelContainer, panels, () => {
       for (const panel of panels) {
         const isActive = panel.id === targetId
         panel.hidden = !isActive
@@ -202,6 +234,8 @@ function initServerTabs (): void {
 function initInspectorGallery (): void {
   const gallery = document.querySelector<HTMLElement>('[data-inspector-gallery]')
   if (!gallery) return
+  const devicePanel = gallery.querySelector<HTMLElement>('#inspector-platform-panel')
+  if (!devicePanel) return
   preloadInspectorImages(gallery)
 
   const platformTabs = [...gallery.querySelectorAll<HTMLButtonElement>('[data-inspector-platform]')]
@@ -218,6 +252,10 @@ function initInspectorGallery (): void {
   let currentSelection = ''
   const activate = (platform: 'desktop' | 'ios', section: string, focus?: HTMLButtonElement): void => {
     const selection = `${platform}:${section}`
+    if (selection === currentSelection) {
+      focus?.focus()
+      return
+    }
     const [previousPlatform, previousSection] = currentSelection.split(':')
     const shouldAnimate = currentSelection !== '' && selection !== currentSelection && !reducedMotion.matches
     currentSelection = selection
@@ -237,7 +275,7 @@ function initInspectorGallery (): void {
     if (selectedPlatformTab) positionPlatformIndicator?.(selectedPlatformTab, shouldAnimate && previousPlatform !== platform)
     if (selectedSectionTab) positionSectionIndicator?.(selectedSectionTab, shouldAnimate && previousSection !== section)
     const panels = [...gallery.querySelectorAll<HTMLElement>('[data-inspector-panel], [data-inspector-mobile-panel]')]
-    updateTabPanels(panels, () => {
+    updateTabPanels(devicePanel, panels, () => {
       for (const panel of panels) {
         const mobilePanel = panel.hasAttribute('data-inspector-mobile-panel')
         const sectionMatches = panel.dataset.inspectorPanel === section || panel.dataset.inspectorMobilePanel === section
@@ -245,8 +283,7 @@ function initInspectorGallery (): void {
         panel.hidden = !sectionMatches || !platformMatches
       }
     }, shouldAnimate)
-    const devicePanel = gallery.querySelector<HTMLElement>('#inspector-platform-panel')
-    devicePanel?.setAttribute('aria-labelledby', platform === 'desktop' ? 'inspector-platform-desktop' : 'inspector-platform-ios')
+    devicePanel.setAttribute('aria-labelledby', platform === 'desktop' ? 'inspector-platform-desktop' : 'inspector-platform-ios')
     focus?.focus()
   }
 

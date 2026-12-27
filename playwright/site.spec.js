@@ -256,6 +256,10 @@ test('inspector tabs crossfade without zoom and preload their screenshots', asyn
   await expect(previousPanel).toBeHidden()
 
   await page.getByRole('tab', { name: 'iPhone' }).click()
+  const resizing = await page.locator('#inspector-platform-panel').evaluate(element =>
+    element.getAnimations().flatMap(animation => animation.effect?.getKeyframes() ?? []).map(frame => frame.height).filter(Boolean))
+  expect(resizing).toHaveLength(2)
+  expect(parseFloat(resizing[1])).toBeGreaterThan(parseFloat(resizing[0]))
   await expect(platformIndicator).toHaveClass(/is-animated/)
   expect(await platformIndicator.evaluate(element => element.style.transform)).not.toBe(desktopTransform)
 })
