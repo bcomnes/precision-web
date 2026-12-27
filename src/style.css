@@ -794,6 +794,12 @@ html.js-reveal [data-reveal].is-settled {
   box-shadow: var(--shadow-window);
 }
 
+.server-panel-media .window-link img {
+  aspect-ratio: 36 / 23;
+  height: auto;
+  object-fit: contain;
+}
+
 .server-header {
   display: flex;
   align-items: center;
