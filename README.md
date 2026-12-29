@@ -19,6 +19,11 @@ Run the Playwright browser checks alone with `npm run test:playwright`.
 Run `npm run build` to generate the static site in `public/`.
 Run `npm run preview` to serve a production build locally.
 
+## Screenshots
+
+Showcase and inspector WebP images in `src/img/` are generated and validated from the sibling `../precision` repository via `make screenshots` and `make screenshots-check`.
+See `../precision/docs/screenshots/README.md` for prerequisites, flags, and the capture matrix.
+
 ## Deploy
 
 Run `npm run deploy` to build the site and upload changed files to Neocities without deleting remote files.
