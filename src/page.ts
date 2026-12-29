@@ -63,8 +63,8 @@ const servers: ServerSpec[] = [
     guideHref: '/guide/qbittorrent/',
     screenshotLight: '/img/macos-qbittorrent-light.webp',
     screenshotDark: '/img/macos-qbittorrent-dark.webp',
-    width: 2880,
-    height: 1840,
+    width: 1800,
+    height: 1150,
     alt: 'Precision on macOS connected to qBittorrent showing downloading, seeding, queued, verifying, and stalled transfers',
     caption: 'macOS · qBittorrent — native transfer list, stalled state, and piece bars',
     highlights: [
@@ -101,11 +101,11 @@ const servers: ServerSpec[] = [
 ]
 
 const inspectorSections = [
-  { id: 'general', label: 'General Info', icon: 'ⓘ', desktopHeight: 778 },
+  { id: 'general', label: 'General Info', icon: 'ⓘ', desktopHeight: 750 },
   { id: 'activity', label: 'Statistics', icon: '▥', desktopHeight: 1026 },
-  { id: 'trackers', label: 'Trackers', icon: '⌁', desktopHeight: 1008 },
-  { id: 'peers', label: 'Peers', icon: '♙', desktopHeight: 1008 },
-  { id: 'files', label: 'Files', icon: '▤', desktopHeight: 1008 },
+  { id: 'trackers', label: 'Trackers', icon: '⌁', desktopHeight: 1056 },
+  { id: 'peers', label: 'Peers', icon: '♙', desktopHeight: 1056 },
+  { id: 'files', label: 'Files', icon: '▤', desktopHeight: 1056 },
   { id: 'options', label: 'Options', icon: '⚙', desktopHeight: 764 },
 ]
 
@@ -439,19 +439,27 @@ const page: PageFunction<GlobalVars, HtmlResult> = ({ vars }) => html`
         <div id="inspector-platform-panel" class="inspector-image-panel" role="tabpanel" aria-labelledby="inspector-platform-desktop">
           ${inspectorSections.map((item, idx) => html`
             <figure class="inspector-image-item" id="inspector-panel-${item.id}" role="tabpanel" aria-labelledby="inspector-tab-${item.id}" data-inspector-panel="${item.id}" ${idx === 0 ? null : html`hidden`}>
-              <picture>
-                <source media="(prefers-color-scheme: light)" srcset="/img/inspector/${item.id}-desktop-light.jpg 2x" type="image/jpeg" />
-                <img src="/img/inspector/${item.id}-desktop.png" srcset="/img/inspector/${item.id}-desktop.png 2x" width="387" height="${Math.ceil(item.desktopHeight / 2)}" alt="Precision desktop ${item.label} inspector with synthetic Transmission demo data" loading="lazy" />
-              </picture>
+              ${adaptivePicture({
+                light: `/img/inspector/${item.id}-desktop-light.webp`,
+                dark: `/img/inspector/${item.id}-desktop-dark.webp`,
+                width: 420,
+                height: Math.ceil(item.desktopHeight / 2),
+                alt: `Precision desktop ${item.label} inspector with synthetic Transmission demo data`,
+                loading: 'lazy',
+              })}
               <figcaption>macOS · ${item.label}</figcaption>
             </figure>
           `)}
           ${inspectorSections.map(item => html`
             <figure class="inspector-image-item" id="inspector-mobile-panel-${item.id}" role="tabpanel" aria-labelledby="inspector-tab-${item.id}" data-inspector-mobile-panel="${item.id}" hidden>
-              <picture>
-                <source media="(prefers-color-scheme: dark)" srcset="/img/inspector/${item.id}-ios-dark.png 2x" type="image/png" />
-                <img src="/img/inspector/${item.id}-ios.png" srcset="/img/inspector/${item.id}-ios.png 2x" width="603" height="1311" alt="Precision iPhone ${item.label} inspector with synthetic Transmission demo data" loading="lazy" />
-              </picture>
+              ${adaptivePicture({
+                light: `/img/inspector/${item.id}-ios-light.webp`,
+                dark: `/img/inspector/${item.id}-ios-dark.webp`,
+                width: 603,
+                height: 1311,
+                alt: `Precision iPhone ${item.label} inspector with synthetic Transmission demo data`,
+                loading: 'lazy',
+              })}
               <figcaption>iPhone · ${item.label}</figcaption>
             </figure>
           `)}

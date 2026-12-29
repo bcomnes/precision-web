@@ -904,7 +904,7 @@ html.js-reveal [data-reveal].is-settled {
 }
 
 .inspector-image-item[data-inspector-panel] {
-  max-width: 387px;
+  max-width: 420px;
 }
 
 .inspector-image-item[hidden] {

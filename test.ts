@@ -110,27 +110,21 @@ test('builds all expected pages with mine.css theme, system color-scheme, and ad
   assert.match(await build.readOutput('feed.atom'), /<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom">/, 'Atom feed should use the Atom namespace')
   assert.equal(await fileExists(resolve(build.dest, 'feed.rss')), false, 'Should not generate a separate RSS feed')
 
-  // Adaptive illustrations use paired light/dark WebP images; inspector captures are standalone PNG screenshots.
+  // Every homepage image (including the inspector gallery) uses paired adaptive light/dark WebP assets.
   const imgTags = [...home.matchAll(/<img\b[^>]*>/g)].map(match => match[0])
   const inspectorTags = imgTags.filter(tag => tag.includes('src="/img/inspector/'))
-  const adaptiveTags = imgTags.filter(tag => !tag.includes('src="/img/inspector/'))
-  assert.ok(adaptiveTags.length >= 18, `Expected all adaptive homepage images, got ${adaptiveTags.length}`)
+  assert.ok(imgTags.length >= 30, `Expected all homepage images including inspector captures, got ${imgTags.length}`)
   assert.equal(inspectorTags.length, 12, 'Inspector gallery should include six desktop and six iPhone screenshots')
   for (const tag of inspectorTags) {
-    const asset = tag.match(/src="([^"]+)"/)
-    assert.ok(asset, `Inspector image must have a source: ${tag}`)
-    assert.ok(await resolveBuiltAsset(build.dest, asset[1]!), `Missing inspector screenshot: ${asset[1]}`)
     assert.match(tag, /alt="Precision (desktop|iPhone) .+ inspector with synthetic Transmission demo data"/, `Inspector image needs descriptive synthetic-data alt text: ${tag}`)
   }
-  for (const tag of adaptiveTags) {
+  for (const tag of imgTags) {
     assert.match(tag, /\bsrc="\/img\/[^"]+-light\.webp"/, `Homepage image must be a -light.webp: ${tag}`)
   }
 
   const pictureBlocks = [...home.matchAll(/<picture\b[^>]*>([\s\S]*?)<\/picture>/g)].map(match => match[1]!)
   assert.equal(pictureBlocks.length, imgTags.length, 'Every homepage image must live inside a <picture> element')
-  const adaptivePictureBlocks = pictureBlocks.filter(block => !block.includes('src="/img/inspector/'))
-  assert.equal(adaptivePictureBlocks.length, adaptiveTags.length, 'Every adaptive homepage image must have an adaptive <picture> element')
-  for (const block of adaptivePictureBlocks) {
+  for (const block of pictureBlocks) {
     const darkMatch = block.match(/<source[^>]*srcset="(\/img\/[^"]+-dark\.webp)"[^>]*media="\(prefers-color-scheme: dark\)"/)
     assert.ok(darkMatch, `Homepage <picture> missing dark WebP <source>: ${block}`)
     assert.ok(await resolveBuiltAsset(build.dest, darkMatch[1]!), `Missing dark WebP asset: ${darkMatch[1]}`)

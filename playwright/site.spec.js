@@ -100,8 +100,6 @@ for (const scheme of ['light', 'dark']) {
         .filter(img => {
           const inactive = img.closest('[hidden]')
           if (inactive) return false
-          const inspectorCapture = img.closest('[data-inspector-gallery]')
-          if (inspectorCapture) return !img.complete || img.naturalWidth === 0
           return !img.complete || img.naturalWidth === 0 || !img.currentSrc.endsWith(expectedSuffix)
         })
         .map(img => ({ src: img.getAttribute('src'), currentSrc: img.currentSrc })), suffix)
